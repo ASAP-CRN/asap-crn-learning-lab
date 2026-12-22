@@ -1,0 +1,2199 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learn to find, analyze, and share Parkinson's disease data from the ASAP CRN Cloud">
+      
+      
+      
+        <link rel="canonical" href="https://asap-crn.github.io/asap-crn-learning-lab/pipeline/">
+      
+      
+        <link rel="prev" href="../tutorials/">
+      
+      
+        <link rel="next" href="by-data-type/">
+      
+      
+      <link rel="icon" href="../images/favicon_ASAP-CRN.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.30">
+    
+    
+      
+        <title>Single-cell RNA-seq (Release v6.0.0) - ASAP CRN Learning Lab</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.3cba04c6.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/rosetta-stone.css">
+    
+      <link rel="stylesheet" href="../stylesheets/hub.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#how-single-cell-rna-seq-data-was-processed" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="ASAP CRN Learning Lab" class="md-header__button md-logo" aria-label="ASAP CRN Learning Lab" data-md-component="logo">
+      
+  <img src="../images/ASAP-CRN_logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ASAP CRN Learning Lab
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Single-cell RNA-seq (Release v6.0.0)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ASAP-CRN/asap-crn-learning-lab" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    asap-crn-learning-lab
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../start/" class="md-tabs__link">
+          
+  
+  Start
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../data-guide/" class="md-tabs__link">
+          
+  
+  Data guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../analyze/" class="md-tabs__link">
+          
+  
+  Analyze
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../contribute/" class="md-tabs__link">
+          
+  
+  Contribute
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../troubleshooting/" class="md-tabs__link">
+          
+  
+  Help
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ASAP CRN Learning Lab" class="md-nav__button md-logo" aria-label="ASAP CRN Learning Lab" data-md-component="logo">
+      
+  <img src="../images/ASAP-CRN_logo.png" alt="logo">
+
+    </a>
+    ASAP CRN Learning Lab
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ASAP-CRN/asap-crn-learning-lab" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    asap-crn-learning-lab
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Start
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Start
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Your first notebook
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start/videos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Training videos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What is CRN Cloud?
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/requesting-data-access/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Request data access
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Verily Workbench
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            Verily Workbench
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workbench/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Workspaces and billing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workbench/github/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Connect GitHub
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workbench/apps/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Apps
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workbench/resources/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Resources
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workbench/custom-apps/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Custom apps
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Data guide
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Data guide
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Choose your data
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-guide/metadata-columns/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Metadata columns
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="outputs/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Single-cell RNA-seq files (Release v6.0.0)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Rosetta Stone
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            Rosetta Stone
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rosetta-stone/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rosetta-stone/datasets/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Dataset Finder
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rosetta-stone/collections/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Collection Manifest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rosetta-stone/releases/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Release View
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Analyze
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Analyze
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analyze/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Choose a notebook
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tutorials and case studies
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    How the data was processed
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            How the data was processed
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Single-cell RNA-seq (Release v6.0.0)
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Single-cell RNA-seq (Release v6.0.0)
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      Overview
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#processing-decisions-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      Processing decisions at a glance
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-changed-since-pipeline-v400" class="md-nav__link">
+    <span class="md-ellipsis">
+      What changed since pipeline v4.0.0
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipeline-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pipeline structure
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preprocessing" class="md-nav__link">
+    <span class="md-ellipsis">
+      Preprocessing
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Preprocessing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cell-ranger-and-count-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cell Ranger and count generation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cellbender" class="md-nav__link">
+    <span class="md-ellipsis">
+      CellBender
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#qc-metrics-and-doublet-scores" class="md-nav__link">
+    <span class="md-ellipsis">
+      QC metrics and doublet scores
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metadata-added-during-preprocessing" class="md-nav__link">
+    <span class="md-ellipsis">
+      Metadata added during preprocessing
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cohort-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cohort analysis
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cohort analysis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      Filtering
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cell-type-annotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cell type annotation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#processing-and-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      Processing and integration
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      Next
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipelines-for-other-data-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pipelines for other data types
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="by-data-type/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Other data types
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Contribute
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Contribute
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contribute/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Contribute an analysis
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contribute/gallery/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Community gallery
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../github/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Work with GitHub
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Help
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Help
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Troubleshooting
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Glossary
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      Overview
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#processing-decisions-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      Processing decisions at a glance
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-changed-since-pipeline-v400" class="md-nav__link">
+    <span class="md-ellipsis">
+      What changed since pipeline v4.0.0
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipeline-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pipeline structure
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preprocessing" class="md-nav__link">
+    <span class="md-ellipsis">
+      Preprocessing
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Preprocessing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cell-ranger-and-count-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cell Ranger and count generation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cellbender" class="md-nav__link">
+    <span class="md-ellipsis">
+      CellBender
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#qc-metrics-and-doublet-scores" class="md-nav__link">
+    <span class="md-ellipsis">
+      QC metrics and doublet scores
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metadata-added-during-preprocessing" class="md-nav__link">
+    <span class="md-ellipsis">
+      Metadata added during preprocessing
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cohort-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cohort analysis
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cohort analysis">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      Filtering
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cell-type-annotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cell type annotation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#processing-and-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      Processing and integration
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      Next
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipelines-for-other-data-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pipelines for other data types
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+    <a href="https://github.com/ASAP-CRN/asap-crn-learning-lab/edit/main/docs/pipeline/index.md" title="Edit this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-2m10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1 2.1 2.1Z"/></svg>
+    </a>
+  
+  
+
+
+<div class="hub-where" role="img" aria-label="Where you work for this guide: Verily Workbench"><span class="hub-where__label">Where you work for this guide:</span><span class="hub-where__item">CRN Cloud Explorer</span><svg class="hub-arrow" aria-hidden="true" width="24" height="16" viewBox="0 0 24 16"><path d="M2 8h20"/><path d="m15 2 7 6-7 6"/></svg><span class="hub-where__item is-used hub-workbench">Verily Workbench</span><svg class="hub-arrow" aria-hidden="true" width="28" height="16" viewBox="0 0 28 16"><path d="M2 8h24"/><path d="m19 2 7 6-7 6"/><path d="M9 2 2 8l7 6"/></svg><span class="hub-where__item">GitHub</span></div>
+
+<h1 id="how-single-cell-rna-seq-data-was-processed">How single-cell RNA-seq data was processed<a class="headerlink" href="#how-single-cell-rna-seq-data-was-processed" title="Permanent link">&para;</a></h1>
+<p><strong>CRN Release v6.0.0</strong> · Pipeline <a href="https://github.com/ASAP-CRN/sc-rnaseq-wf/releases/tag/sc_rnaseq_analysis-v5.0.0">sc_rnaseq_analysis-v5.0.0</a></p>
+<p>This guide covers <strong>single-cell and single-nucleus RNA-seq only</strong>. Working with another data type? See <a href="by-data-type/">how other data types were processed</a>.</p>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>The ASAP CRN sc/snRNA-seq pipeline is designed to provide a harmonized, reproducible processing workflow for single-cell and single-nucleus RNA-seq datasets contributed by ASAP CRN teams.</p>
+<p>The pipeline supports both:</p>
+<ul>
+<li>Human <abbr title="Postmortem-Derived Brain Sequencing, the human data type behind one of CRN Cloud’s main harmonized collections.">PMDBS</abbr> sc/snRNA-seq data (workflow name <code>pmdbs_sc_rnaseq</code>)</li>
+<li>Mouse single-cell/single-nucleus RNA-seq data (workflow name <code>mouse_sc_rnaseq</code>). Some mouse files came from <a href="by-data-type/#single-cell-rna-seq-mouse">an earlier pipeline version</a></li>
+</ul>
+<p>For full workflow implementation details, see the <a href="https://github.com/ASAP-CRN/sc-rnaseq-wf">ASAP-CRN sc-rnaseq-wf repository</a> (formerly <code>pmdbs-sc-rnaseq-wf</code> and <code>harmonized-wf-dev</code>).</p>
+<div class="admonition warning">
+<p class="admonition-title">Important disclaimer</p>
+<p>The pipeline outputs are curated, standardized processing outputs. They are not intended to be finished science.</p>
+<p>These outputs should be treated as a harmonized starting point for research, not as a substitute for study-specific analysis decisions. Users should review the pipeline assumptions, quality control thresholds, cell type annotations, covariates, and cohort structure before using the outputs for biological interpretation, publication-ready analysis, or hypothesis testing.</p>
+<p>The pipeline is intended to make processing choices explicit and consistent across datasets. More nuanced biological decisions should be made by researchers based on their specific scientific question.</p>
+</div>
+<h2 id="processing-decisions-at-a-glance">Processing decisions at a glance<a class="headerlink" href="#processing-decisions-at-a-glance" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Which cells were removed?</td>
+<td>Cells over 10% mitochondrial counts, with a <abbr title="A continuous QC metric, calculated with Scrublet, that estimates the likelihood that a barcode represents more than one cell or nucleus.">doublet score</abbr> of 0.2 or more, or outside the <a href="#filtering">count and gene limits</a>. Each removed cell is listed in <code>filtered_out_cells.csv</code></td>
+</tr>
+<tr>
+<td>Why do limits differ between samples?</td>
+<td>Samples are sequenced to different depths, so each one also gets limits based on its own median</td>
+</tr>
+<tr>
+<td>Where do cell type names come from?</td>
+<td>Cells are <a href="#cell-type-annotation">matched to an Allen Institute reference</a>. Human data uses a whole-brain atlas (Siletti et al. 2023)</td>
+</tr>
+<tr>
+<td>Why are some cells <code>Unknown</code>?</td>
+<td>The match wasn't confident enough (a score below 0.5). <code>C_scANVI</code> has a predicted label for every cell</td>
+</tr>
+<tr>
+<td>Why are there cells from other studies?</td>
+<td>Two sets of <a href="#reference-spike-ins-optional-human-only">reference cells</a> are added to human data, to identify dopaminergic subtypes and to test the predicted labels</td>
+</tr>
+<tr>
+<td>Why are there only about 3,000 genes?</td>
+<td>Integration uses the <a href="#highly-variable-genes">most informative genes</a>. All genes are in the merged file</td>
+</tr>
+<tr>
+<td>Was batch corrected?</td>
+<td>Yes, by team, dataset, and batch. <a href="#scvi-integration"><abbr title="A probabilistic modeling tool used to generate an integrated latent representation of the data. It is commonly used to reduce batch-associated variation while preserving biological signal.">scVI</abbr></a> is used for clusters and <abbr title="A visualization method that projects high-dimensional data into two dimensions. UMAPs are useful visual summaries, but they should not be treated as proof of biological separation.">UMAP</abbr>, and <a href="#harmony-integration"><abbr title="A batch-correction and integration method that may be included for comparison alongside scVI/scANVI workflows.">Harmony</abbr></a> is included for comparison</td>
+</tr>
+<tr>
+<td>Was disease status used?</td>
+<td>No. The pipeline does no case-control comparison, so that's yours to design</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-changed-since-pipeline-v400">What changed since pipeline v4.0.0<a class="headerlink" href="#what-changed-since-pipeline-v400" title="Permanent link">&para;</a></h2>
+<p>Cell type labels, QC thresholds and cluster resolutions all differ from v4.0.0, so cell counts, labels and clusters are not directly comparable between the two.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>v5.0.0</th>
+<th>What it means for users</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alignment</td>
+<td>Cell Ranger v10.1.0; human reference uses GENCODE v44/Ensembl110</td>
+<td>Gene annotations and counts differ from earlier human outputs</td>
+</tr>
+<tr>
+<td>Alignment files</td>
+<td>Cell Ranger BAM files are kept as outputs</td>
+<td>Read-level analysis no longer requires realigning the FASTQ files</td>
+</tr>
+<tr>
+<td>Human cell type reference</td>
+<td>Siletti whole human brain taxonomy used for the curated data, in place of SEA-AD</td>
+<td>Labels are superclusters plus "Dopaminergic", not GABAergic/Glutamatergic classes</td>
+</tr>
+<tr>
+<td>QC filtering</td>
+<td>Per-sample <abbr title="Median absolute deviation, a measure of spread that outliers don't distort. The pipeline uses it to set QC limits for each sample.">MAD</abbr> thresholds added; maximums raised from 100,000 to 150,000 UMIs and from 10,000 to 15,000 genes; minimums unchanged (500 UMIs, 300 genes)</td>
+<td>Cutoffs adapt to each sample's sequencing depth</td>
+</tr>
+<tr>
+<td>Removed cells</td>
+<td>Saved in <code>filtered_out_cells.csv</code> with the filters each cell failed</td>
+<td>You can check which samples lost the most cells, and why</td>
+</tr>
+<tr>
+<td>Reference spike-ins (human)</td>
+<td>Kamath et al. 2022 dopaminergic neurons; Siletti et al. 2023 midbrain cells</td>
+<td>Remove <abbr title="Cells from published reference studies, added to the human data before integration to improve and test cell labels. Remove them before analysis using is_spike_in.">spike-in</abbr> cells before analyzing the cohort</td>
+</tr>
+<tr>
+<td>Gene selection (human)</td>
+<td>17 Kamath dopaminergic marker genes always kept</td>
+<td>The human gene set can slightly exceed 3,000</td>
+</tr>
+<tr>
+<td>Clustering</td>
+<td><abbr title="A clustering algorithm used to group cells or nuclei based on neighborhood structure. The pipeline may run Leiden clustering at multiple resolutions.">Leiden</abbr> resolutions 0.2, 0.5 and 1.0</td>
+<td>Column names change to <code>leiden_res_0.20</code>, <code>leiden_res_0.50</code>, <code>leiden_res_1.00</code></td>
+</tr>
+<tr>
+<td>Metadata</td>
+<td>Brain region levels 1–3 added</td>
+<td>Cells can be subset by region directly</td>
+</tr>
+<tr>
+<td>Downsampling</td>
+<td>Optional (<code>n_cells</code>)</td>
+<td>All cells are kept by default</td>
+</tr>
+<tr>
+<td>Compute</td>
+<td>Neighbors, <abbr title="A clustering algorithm used to group cells or nuclei based on neighborhood structure. The pipeline may run Leiden clustering at multiple resolutions.">Leiden</abbr>, <abbr title="A visualization method that projects high-dimensional data into two dimensions. UMAPs are useful visual summaries, but they should not be treated as proof of biological separation.">UMAP</abbr> and <abbr title="A batch-correction and integration method that may be included for comparison alongside scVI/scANVI workflows.">Harmony</abbr> run on GPU with rapids-singlecell</td>
+<td>Embeddings and cluster numbers will not match earlier runs</td>
+</tr>
+<tr>
+<td>File format</td>
+<td><abbr title="The Python data object and file format used to store expression matrices, cell metadata, gene metadata, embeddings, and analysis results together.">AnnData</abbr> outputs from cohort analysis use LZF compression</td>
+<td>Python opens them as usual; R and other readers need the HDF5 LZF filter plugin</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pipeline-structure">Pipeline structure<a class="headerlink" href="#pipeline-structure" title="Permanent link">&para;</a></h2>
+<p>The workflow has two major stages:</p>
+<ol>
+<li>Preprocessing</li>
+<li>Cohort analysis</li>
+</ol>
+<h2 id="preprocessing">Preprocessing<a class="headerlink" href="#preprocessing" title="Permanent link">&para;</a></h2>
+<p>Preprocessing is run once per sample. This stage prepares individual sample-level data before samples are combined into a cohort-level analysis.</p>
+<p>Typical preprocessing steps include:</p>
+<ul>
+<li>Alignment and initial count generation</li>
+<li>Technical artifact removal</li>
+<li>Conversion into <abbr title="The Python data object and file format used to store expression matrices, cell metadata, gene metadata, embeddings, and analysis results together.">AnnData</abbr> format</li>
+<li>QC metric calculation</li>
+<li><abbr title="A continuous QC metric, calculated with Scrublet, that estimates the likelihood that a barcode represents more than one cell or nucleus.">Doublet score</abbr> calculation</li>
+<li>Sample, dataset, team, batch, sex, and brain region metadata assignment</li>
+</ul>
+<p>Preprocessing outputs are generally sample-level files and include both raw/intermediate objects and files copied into staging as final workflow outputs.</p>
+<h3 id="cell-ranger-and-count-generation">Cell Ranger and count generation<a class="headerlink" href="#cell-ranger-and-count-generation" title="Permanent link">&para;</a></h3>
+<p>The pipeline uses Cell Ranger reference data as an input for read alignment and count generation. The specific transcriptome reference should match the organism and genome build used for the dataset. This is the first stage of the <a href="https://github.com/ASAP-CRN/sc-rnaseq-wf/blob/sc_rnaseq_analysis-v5.0.0/workflows/preprocess/preprocess.wdl">preprocessing workflow</a>, run once per sample directly on the raw FASTQ files.</p>
+<p>Cell Ranger v10.1.0 is used with the 10x Genomics 2024-A references:</p>
+<table>
+<thead>
+<tr>
+<th>Organism</th>
+<th>Genome</th>
+<th>Annotations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Human</td>
+<td>GRCh38</td>
+<td>GENCODE v44/Ensembl110</td>
+</tr>
+<tr>
+<td>Mouse</td>
+<td>GRCm39</td>
+<td>GENCODE vM33/Ensembl110</td>
+</tr>
+</tbody>
+</table>
+<p>Parse Biosciences datasets are an exception: they are not aligned with Cell Ranger, so the Cell Ranger details and files in this guide do not apply to them. See <a href="by-data-type/#single-cell-rna-seq-parse-biosciences">how Parse data was processed</a>.</p>
+<h3 id="cellbender"><abbr title="A tool used to remove technical background signal, such as ambient RNA contamination, from count matrices.">CellBender</abbr><a class="headerlink" href="#cellbender" title="Permanent link">&para;</a></h3>
+<p><abbr title="A tool used to remove technical background signal, such as ambient RNA contamination, from count matrices.">CellBender</abbr> (v0.3.0) is used to remove technical artifacts from the count matrix, including count correction for ambient RNA molecules and random barcode swapping. See the <a href="https://cellbender.readthedocs.io/en/latest/introduction/index.html"><abbr title="A tool used to remove technical background signal, such as ambient RNA contamination, from count matrices.">CellBender</abbr> documentation</a> for details. The workflow preserves <abbr title="A tool used to remove technical background signal, such as ambient RNA contamination, from count matrices.">CellBender</abbr> outputs and reports so users can inspect sample-level behavior.</p>
+<h3 id="qc-metrics-and-doublet-scores">QC metrics and doublet scores<a class="headerlink" href="#qc-metrics-and-doublet-scores" title="Permanent link">&para;</a></h3>
+<p>The pipeline calculates standard single-cell QC metrics and doublet scores. QC metrics include:</p>
+<ul>
+<li>Total counts per cell (<code>total_counts</code>)</li>
+<li>Number of genes detected per cell (<code>n_genes_by_counts</code>)</li>
+<li>Percent mitochondrial counts (<code>pct_counts_mt</code>)</li>
+<li>Percent ribosomal counts (<code>pct_counts_rb</code>)</li>
+</ul>
+<p>Doublet scores are calculated per sample with <a href="https://scanpy.readthedocs.io/en/stable/api/generated/scanpy.pp.scrublet.html">Scrublet</a> through Scanpy. The pipeline keeps the continuous <code>doublet_score</code> value and drops the binary <code>predicted_doublet</code> field, so filtering is based on the score threshold rather than a pre-assigned binary label.</p>
+<h3 id="metadata-added-during-preprocessing">Metadata added during preprocessing<a class="headerlink" href="#metadata-added-during-preprocessing" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sample</code></td>
+<td>Sample identifier, including the replicate</td>
+</tr>
+<tr>
+<td><code>batch</code></td>
+<td>Batch value provided in the sample metadata</td>
+</tr>
+<tr>
+<td><code>team</code></td>
+<td>ASAP team identifier</td>
+</tr>
+<tr>
+<td><code>dataset</code></td>
+<td>Dataset identifier</td>
+</tr>
+<tr>
+<td><code>batch_id</code></td>
+<td>Team, dataset and batch combined; the default batch key for integration</td>
+</tr>
+<tr>
+<td><code>sex</code></td>
+<td>Sex provided in the sample metadata; <code>NA</code> if not provided</td>
+</tr>
+<tr>
+<td><code>brain_region_level_1</code></td>
+<td>Most granular anatomical region (abbreviation); <code>NA</code> if not provided</td>
+</tr>
+<tr>
+<td><code>brain_region_level_2</code></td>
+<td>Intermediate anatomical region (abbreviation); <code>NA</code> if not provided</td>
+</tr>
+<tr>
+<td><code>brain_region_level_3</code></td>
+<td>Coarse anatomical region (abbreviation); <code>NA</code> if not provided</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cohort-analysis">Cohort analysis<a class="headerlink" href="#cohort-analysis" title="Permanent link">&para;</a></h2>
+<p>Cohort analysis is run on a set of samples, either at the project/team level or across the full cohort.</p>
+<p>This step can be rerun with different sample subsets, but adding or removing samples requires rerunning the cohort analysis. Intermediate files from previous cohort runs are not reused. The steps are defined in the <a href="https://github.com/ASAP-CRN/sc-rnaseq-wf/blob/sc_rnaseq_analysis-v5.0.0/workflows/cohort_analysis/cohort_analysis.wdl">cohort analysis workflow</a>, with the key integration logic in the <a href="https://github.com/ASAP-CRN/sc-rnaseq-wf/blob/sc_rnaseq_analysis-v5.0.0/workflows/cohort_analysis/cluster_data/cluster_data.wdl">clustering workflow</a>.</p>
+<p>Cohort analysis runs in this order:</p>
+<ol>
+<li>Merging sample <abbr title="The Python data object and file format used to store expression matrices, cell metadata, gene metadata, embeddings, and analysis results together.">AnnData</abbr> objects and plotting initial QC metrics (with optional downsampling)</li>
+<li>Filtering cells</li>
+<li>Running <abbr title="A reference-mapping tool used for first-pass cell type annotation in the pipeline.">MapMyCells</abbr></li>
+<li>Normalization, feature selection, and PCA</li>
+<li>Assigning high-confidence cell type labels</li>
+<li>Adding reference <abbr title="Cells from published reference studies, added to the human data before integration to improve and test cell labels. Remove them before analysis using is_spike_in.">spike-in</abbr> cells (optional; human only)</li>
+<li><abbr title="A probabilistic modeling tool used to generate an integrated latent representation of the data. It is commonly used to reduce batch-associated variation while preserving biological signal.">scVI</abbr> integration</li>
+<li><abbr title="A semi-supervised label-transfer method used to extend high-confidence cell type labels to the rest of the dataset.">scANVI</abbr> label transfer</li>
+<li>Clustering and <abbr title="A visualization method that projects high-dimensional data into two dimensions. UMAPs are useful visual summaries, but they should not be treated as proof of biological separation.">UMAP</abbr> visualization</li>
+<li><abbr title="A batch-correction and integration method that may be included for comparison alongside scVI/scANVI workflows.">Harmony</abbr> integration, with final metadata and <abbr title="The Python data object and file format used to store expression matrices, cell metadata, gene metadata, embeddings, and analysis results together.">AnnData</abbr> export</li>
+<li>Integration metrics and <abbr title="A visualization method that projects high-dimensional data into two dimensions. UMAPs are useful visual summaries, but they should not be treated as proof of biological separation.">UMAP</abbr> plots</li>
+</ol>
+<h3 id="filtering">Filtering<a class="headerlink" href="#filtering" title="Permanent link">&para;</a></h3>
+<p>Filtering occurs after all samples are merged, using the QC metrics and doublet scores calculated during preprocessing.</p>
+<p>The default cell-level filters are:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Fixed threshold</th>
+<th>Per-sample threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mitochondrial gene percentage</td>
+<td><code>pct_counts_mt &lt;= 10</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td><abbr title="A continuous QC metric, calculated with Scrublet, that estimates the likelihood that a barcode represents more than one cell or nucleus.">Doublet score</abbr></td>
+<td><code>doublet_score &lt; 0.2</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td>Total counts</td>
+<td><code>500 &lt;= total_counts &lt;= 150000</code></td>
+<td>Within 3 <abbr title="Median absolute deviation, a measure of spread that outliers don't distort. The pipeline uses it to set QC limits for each sample.">MADs</abbr> below and 5 <abbr title="Median absolute deviation, a measure of spread that outliers don't distort. The pipeline uses it to set QC limits for each sample.">MADs</abbr> above the sample median</td>
+</tr>
+<tr>
+<td>Genes detected per cell</td>
+<td><code>300 &lt;= n_genes_by_counts &lt;= 15000</code></td>
+<td>Within 3 <abbr title="Median absolute deviation, a measure of spread that outliers don't distort. The pipeline uses it to set QC limits for each sample.">MADs</abbr> below and 5 <abbr title="Median absolute deviation, a measure of spread that outliers don't distort. The pipeline uses it to set QC limits for each sample.">MADs</abbr> above the sample median</td>
+</tr>
+</tbody>
+</table>
+<p>Cells must pass all filters, fixed and per-sample, to remain in the analysis.</p>
+<p><abbr title="Median absolute deviation, a measure of spread that outliers don't distort. The pipeline uses it to set QC limits for each sample.">MAD</abbr> is the median absolute deviation. The median and <abbr title="Median absolute deviation, a measure of spread that outliers don't distort. The pipeline uses it to set QC limits for each sample.">MAD</abbr> are calculated on log-transformed values (log1p). Only barcodes within both fixed ranges (total counts and genes detected) are used, so empty droplets do not skew them. If a sample's <abbr title="Median absolute deviation, a measure of spread that outliers don't distort. The pipeline uses it to set QC limits for each sample.">MAD</abbr> is zero, only the fixed thresholds apply to that metric.</p>
+<p>Every removed cell is listed in <code>&lt;cohort_id&gt;.filtered_out_cells.csv</code> with its QC metrics and one column per filter it failed. Use this file to check whether filtering removed a disproportionate share of cells from any sample.</p>
+<p>These thresholds are intentionally general. They are useful for standardized processing across many datasets, but they may not be optimal for every biological question, brain region, cell type, or sample quality profile.</p>
+<h3 id="cell-type-annotation">Cell type annotation<a class="headerlink" href="#cell-type-annotation" title="Permanent link">&para;</a></h3>
+<p>The pipeline uses a two-stage cell type annotation strategy: <abbr title="A reference-mapping tool used for first-pass cell type annotation in the pipeline.">MapMyCells</abbr> reference mapping, then <abbr title="A semi-supervised label-transfer method used to extend high-confidence cell type labels to the rest of the dataset.">scANVI</abbr> label transfer.</p>
+<h4 id="mapmycells-reference-mapping"><abbr title="A reference-mapping tool used for first-pass cell type annotation in the pipeline.">MapMyCells</abbr> reference mapping<a class="headerlink" href="#mapmycells-reference-mapping" title="Permanent link">&para;</a></h4>
+<p><abbr title="A reference-mapping tool used for first-pass cell type annotation in the pipeline.">MapMyCells</abbr> is run before feature selection so the annotation step can use as many genes as possible. The reference is set by the required <code>mmc_taxonomy</code> input:</p>
+<table>
+<thead>
+<tr>
+<th>Workflow</th>
+<th><code>mmc_taxonomy</code></th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Human <abbr title="Postmortem-Derived Brain Sequencing, the human data type behind one of CRN Cloud’s main harmonized collections.">PMDBS</abbr></td>
+<td><code>Siletti</code></td>
+<td>Allen Brain Cell Atlas 10x whole human brain taxonomy (Siletti et al. 2023)</td>
+</tr>
+<tr>
+<td>Human <abbr title="Postmortem-Derived Brain Sequencing, the human data type behind one of CRN Cloud’s main harmonized collections.">PMDBS</abbr></td>
+<td><code>SEAAD</code></td>
+<td>Allen Brain Map SEA-AD taxonomy</td>
+</tr>
+<tr>
+<td>Mouse</td>
+<td><code>ABC</code></td>
+<td>Allen Brain Cell Atlas 10x whole mouse brain taxonomy</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The human curated data was mapped to the Siletti taxonomy.</strong> SEA-AD remains available for users running the pipeline themselves.</p>
+<p>The taxonomy used in a run appears in its <abbr title="A reference-mapping tool used for first-pass cell type annotation in the pipeline.">MapMyCells</abbr> output file names. <abbr title="A reference-mapping tool used for first-pass cell type annotation in the pipeline.">MapMyCells</abbr> produces mapping results with taxonomy labels and confidence-related metrics, including correlation coefficients and bootstrapping probabilities.</p>
+<h4 id="high-confidence-cell-type-assignment">High-confidence cell type assignment<a class="headerlink" href="#high-confidence-cell-type-assignment" title="Permanent link">&para;</a></h4>
+<p>The pipeline creates high-confidence cell type labels from <abbr title="A reference-mapping tool used for first-pass cell type annotation in the pipeline.">MapMyCells</abbr> results. The label level depends on the taxonomy.</p>
+<p>For human data mapped to Siletti:</p>
+<ul>
+<li>Cells are labeled with their supercluster (for example, "Astrocyte").</li>
+<li>Cells in cluster <code>Splat_395</code> are labeled "Dopaminergic", using cluster-level confidence scores. This cluster otherwise sits within the heterogeneous "Splatter" supercluster.</li>
+</ul>
+<p>For human data mapped to SEA-AD:</p>
+<ul>
+<li>GABAergic neurons are labeled from the neuronal GABAergic class.</li>
+<li>Glutamatergic neurons are labeled from the neuronal glutamatergic class.</li>
+<li>Non-neuronal and non-neural cells use subclass-level labels.</li>
+<li>There is no dopaminergic class in this taxonomy.</li>
+</ul>
+<p>For mouse data:</p>
+<ul>
+<li>GABAergic, glutamatergic, and serotonergic neurons are identified from class labels.</li>
+<li>Non-neuronal cells use subclass-level labels.</li>
+</ul>
+<p>The pipeline marks lower-confidence mappings as <code>Unknown</code> in <code>cell_type</code>. The original call is kept in <code>phenotype</code>. A mapping is considered lower-confidence if either the correlation coefficient (<code>rho</code>) or the bootstrapping probability (<code>prob</code>) is below 0.5.</p>
+<h4 id="reference-spike-ins-optional-human-only">Reference spike-ins (optional; human only)<a class="headerlink" href="#reference-spike-ins-optional-human-only" title="Permanent link">&para;</a></h4>
+<p>Reference cells can be added to the cohort before integration. The human curated data includes cells from both sources below. Each source has a different purpose:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Cells added</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/35513515/">Kamath et al. 2022</a></td>
+<td>Dopaminergic neurons with subtype labels</td>
+<td>Lets <abbr title="A semi-supervised label-transfer method used to extend high-confidence cell type labels to the rest of the dataset.">scANVI</abbr> assign dopaminergic subtypes, such as <code>SOX6_AGTR1</code></td>
+</tr>
+<tr>
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/37824663/">Siletti et al. 2023</a></td>
+<td>Midbrain cells, added without labels</td>
+<td>Tests <abbr title="A semi-supervised label-transfer method used to extend high-confidence cell type labels to the rest of the dataset.">scANVI</abbr> predictions against known labels; only meaningful with the Siletti taxonomy</td>
+</tr>
+</tbody>
+</table>
+<p>In <abbr title="Cells from published reference studies, added to the human data before integration to improve and test cell labels. Remove them before analysis using is_spike_in.">spike-in</abbr> runs, reference cells are marked <code>is_spike_in = True</code> in the final <abbr title="The Python data object and file format used to store expression matrices, cell metadata, gene metadata, embeddings, and analysis results together.">AnnData</abbr> object. They are also included in the final metadata CSV, UMAPs and clusters. Remove them before analyzing the cohort.</p>
+<p>The Siletti benchmark is saved as <code>&lt;cohort_id&gt;.spike_in_benchmark.csv</code>, with precision, recall and F1 for each cell type. Kamath subtype predictions are counted as "Dopaminergic" in this benchmark.</p>
+<h4 id="scanvi-label-transfer"><abbr title="A semi-supervised label-transfer method used to extend high-confidence cell type labels to the rest of the dataset.">scANVI</abbr> label transfer<a class="headerlink" href="#scanvi-label-transfer" title="Permanent link">&para;</a></h4>
+<p><abbr title="A semi-supervised label-transfer method used to extend high-confidence cell type labels to the rest of the dataset.">scANVI</abbr> is trained on the high-confidence labels and then predicts a label for every cell, including cells initially marked as <code>Unknown</code>. A cell's <abbr title="A semi-supervised label-transfer method used to extend high-confidence cell type labels to the rest of the dataset.">scANVI</abbr> label can therefore differ from its <abbr title="A reference-mapping tool used for first-pass cell type annotation in the pipeline.">MapMyCells</abbr> label.</p>
+<p>The outputs keep the two apart:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cell_type</code></td>
+<td>Direct high-confidence <abbr title="A reference-mapping tool used for first-pass cell type annotation in the pipeline.">MapMyCells</abbr> label, or <code>Unknown</code></td>
+</tr>
+<tr>
+<td><code>C_scANVI</code></td>
+<td>Model-predicted label for every cell</td>
+</tr>
+<tr>
+<td><code>scanvi_labels</code></td>
+<td>Labels <abbr title="A semi-supervised label-transfer method used to extend high-confidence cell type labels to the rest of the dataset.">scANVI</abbr> was trained on; in human curated data, not mouse</td>
+</tr>
+</tbody>
+</table>
+<p>When Kamath cells are added, cohort cells that <abbr title="A reference-mapping tool used for first-pass cell type annotation in the pipeline.">MapMyCells</abbr> called "Dopaminergic" are set to <code>Unknown</code> in <code>scanvi_labels</code>, so <abbr title="A semi-supervised label-transfer method used to extend high-confidence cell type labels to the rest of the dataset.">scANVI</abbr> can assign them a subtype. Their <code>cell_type</code> value stays "Dopaminergic".</p>
+<p>Users should review confidence metrics and consider whether the provided labels are appropriate for their downstream question. Cell types that are rare or missing in the reference may be mislabeled or <code>Unknown</code>.</p>
+<h3 id="processing-and-integration">Processing and integration<a class="headerlink" href="#processing-and-integration" title="Permanent link">&para;</a></h3>
+<p>After filtering and reference mapping, the pipeline performs standard processing steps:</p>
+<ul>
+<li>Stores raw (<abbr title="A tool used to remove technical background signal, such as ambient RNA contamination, from count matrices.">CellBender</abbr>-corrected) counts in a <code>counts</code> layer</li>
+<li>Normalizes total counts to 10,000 per cell</li>
+<li>Applies log transformation</li>
+<li>Scores cell cycle</li>
+<li>Selects highly variable genes</li>
+<li>Runs PCA (30 components)</li>
+<li>Runs <abbr title="A probabilistic modeling tool used to generate an integrated latent representation of the data. It is commonly used to reduce batch-associated variation while preserving biological signal.">scVI</abbr> integration</li>
+<li>Runs <abbr title="A semi-supervised label-transfer method used to extend high-confidence cell type labels to the rest of the dataset.">scANVI</abbr> label prediction</li>
+<li>Builds nearest-neighbor graph</li>
+<li>Runs <abbr title="A clustering algorithm used to group cells or nuclei based on neighborhood structure. The pipeline may run Leiden clustering at multiple resolutions.">Leiden</abbr> clustering</li>
+<li>Computes <abbr title="A visualization method that projects high-dimensional data into two dimensions. UMAPs are useful visual summaries, but they should not be treated as proof of biological separation.">UMAP</abbr></li>
+<li>Runs <abbr title="A batch-correction and integration method that may be included for comparison alongside scVI/scANVI workflows.">Harmony</abbr> integration</li>
+</ul>
+<h4 id="highly-variable-genes">Highly variable genes<a class="headerlink" href="#highly-variable-genes" title="Permanent link">&para;</a></h4>
+<p>The default number of highly variable genes is 3,000. They are selected using the <a href="https://scanpy.readthedocs.io/en/stable/generated/scanpy.experimental.pp.highly_variable_genes.html#scanpy.experimental.pp.highly_variable_genes">highly_variable_genes method from Pearson's residuals</a>, applied to the raw counts layer. The workflow uses the batch key during highly variable gene selection.</p>
+<p>For human data, <a href="https://github.com/ASAP-CRN/sc-rnaseq-wf/blob/sc_rnaseq_analysis-v5.0.0/docker/sc_tools/resources/da_marker_genes_kamath_hm.txt">17 dopaminergic neuron marker genes</a> from Kamath et al. 2022 are kept even if they are not among the top 3,000. This happens whether or not Kamath cells are spiked in.</p>
+<h4 id="scvi-integration"><abbr title="A probabilistic modeling tool used to generate an integrated latent representation of the data. It is commonly used to reduce batch-associated variation while preserving biological signal.">scVI</abbr> integration<a class="headerlink" href="#scvi-integration" title="Permanent link">&para;</a></h4>
+<p>The pipeline uses <abbr title="A probabilistic modeling tool used to generate an integrated latent representation of the data. It is commonly used to reduce batch-associated variation while preserving biological signal.">scVI</abbr> to generate an integrated latent representation. This is intended to reduce technical or batch-associated variation while preserving meaningful biological structure. The default batch key is <code>batch_id</code>, and the default <abbr title="A probabilistic modeling tool used to generate an integrated latent representation of the data. It is commonly used to reduce batch-associated variation while preserving biological signal.">scVI</abbr> latent key is <code>X_scVI</code>.</p>
+<h4 id="scanvi-labeling"><abbr title="A semi-supervised label-transfer method used to extend high-confidence cell type labels to the rest of the dataset.">scANVI</abbr> labeling<a class="headerlink" href="#scanvi-labeling" title="Permanent link">&para;</a></h4>
+<p>The pipeline uses <abbr title="A semi-supervised label-transfer method used to extend high-confidence cell type labels to the rest of the dataset.">scANVI</abbr> for semi-supervised label transfer based on the high-confidence labels derived from <abbr title="A reference-mapping tool used for first-pass cell type annotation in the pipeline.">MapMyCells</abbr>, plus the Kamath subtype labels when those cells are added. The default <abbr title="A semi-supervised label-transfer method used to extend high-confidence cell type labels to the rest of the dataset.">scANVI</abbr> latent key is <code>X_scANVI</code>, and the default prediction column is <code>C_scANVI</code>.</p>
+<h4 id="harmony-integration"><abbr title="A batch-correction and integration method that may be included for comparison alongside scVI/scANVI workflows.">Harmony</abbr> integration<a class="headerlink" href="#harmony-integration" title="Permanent link">&para;</a></h4>
+<p>Alongside <abbr title="A probabilistic modeling tool used to generate an integrated latent representation of the data. It is commonly used to reduce batch-associated variation while preserving biological signal.">scVI</abbr> and <abbr title="A semi-supervised label-transfer method used to extend high-confidence cell type labels to the rest of the dataset.">scANVI</abbr>, the final integrated <abbr title="The Python data object and file format used to store expression matrices, cell metadata, gene metadata, embeddings, and analysis results together.">AnnData</abbr> object also includes <abbr title="A batch-correction and integration method that may be included for comparison alongside scVI/scANVI workflows.">Harmony</abbr>-corrected principal components (<code>X_pca_harmony</code>), giving users more than one integration method to compare. <abbr title="A batch-correction and integration method that may be included for comparison alongside scVI/scANVI workflows.">Harmony</abbr> corrects the PCA embedding directly and is independent of <abbr title="A probabilistic modeling tool used to generate an integrated latent representation of the data. It is commonly used to reduce batch-associated variation while preserving biological signal.">scVI</abbr> and <abbr title="A semi-supervised label-transfer method used to extend high-confidence cell type labels to the rest of the dataset.">scANVI</abbr>.</p>
+<h4 id="clustering-and-umap">Clustering and <abbr title="A visualization method that projects high-dimensional data into two dimensions. UMAPs are useful visual summaries, but they should not be treated as proof of biological separation.">UMAP</abbr><a class="headerlink" href="#clustering-and-umap" title="Permanent link">&para;</a></h4>
+<p>The pipeline computes neighbors from the <abbr title="A probabilistic modeling tool used to generate an integrated latent representation of the data. It is commonly used to reduce batch-associated variation while preserving biological signal.">scVI</abbr> latent representation and runs <abbr title="A clustering algorithm used to group cells or nuclei based on neighborhood structure. The pipeline may run Leiden clustering at multiple resolutions.">Leiden</abbr> clustering at multiple resolutions. The default resolutions are 0.2, 0.5 and 1.0.</p>
+<p><abbr title="A visualization method that projects high-dimensional data into two dimensions. UMAPs are useful visual summaries, but they should not be treated as proof of biological separation.">UMAP</abbr> is generated for visualization. UMAPs should be interpreted as visual summaries of the integrated latent space, not as direct proof of biological separation.</p>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
+<p>See <a href="outputs/">Single-cell RNA-seq output files</a> for what the pipeline produces and how to use it.</p>
+<h2 id="pipelines-for-other-data-types">Pipelines for other data types<a class="headerlink" href="#pipelines-for-other-data-types" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Bulk RNA-seq:</strong> <a href="https://github.com/ASAP-CRN/bulk-rnaseq-wf">bulk-rnaseq-wf</a></li>
+<li><strong>Spatial (Visium, GeoMx):</strong> <a href="https://github.com/ASAP-CRN/spatial-transcriptomics-wf">spatial-transcriptomics-wf</a></li>
+<li><strong>Visium with single-cell:</strong> <a href="https://github.com/ASAP-CRN/spatial-sc-rnaseq-integration-wf">spatial-sc-rnaseq-integration-wf</a></li>
+<li><strong>Single-nucleus ATAC-seq:</strong> <a href="https://github.com/ASAP-CRN/sc-atacseq-wf">sc-atacseq-wf</a></li>
+<li><strong>Parse single-nucleus RNA-seq:</strong> <a href="https://github.com/ASAP-CRN/split-pipe-wf">split-pipe-wf</a></li>
+</ul>
+<p><a class="hub-more" href="by-data-type/">See what each one does, and what to watch for</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12Z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../tutorials/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Tutorials and case studies">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Tutorials and case studies
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="by-data-type/" class="md-footer__link md-footer__link--next" aria-label="Next: Other data types">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Other data types
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips", "content.action.edit", "toc.follow"], "search": "../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.fe8b6f2b.min.js"></script>
+      
+        <script src="../javascripts/release-filter.js"></script>
+      
+        <script src="../javascripts/dataset-filter.js"></script>
+      
+        <script src="../javascripts/rosetta-stone.js"></script>
+      
+        <script src="../javascripts/hub.js"></script>
+      
+    
+  </body>
+</html>
