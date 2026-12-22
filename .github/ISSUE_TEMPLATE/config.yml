@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Data access or CRN Cloud question
+    url: https://asap-crn.github.io/asap-crn-learning-lab/troubleshooting/
+    about: Check the troubleshooting page, or email cloud@parkinsonsroadmap.org

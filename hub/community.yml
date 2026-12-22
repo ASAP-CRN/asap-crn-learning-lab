@@ -1,0 +1,8 @@
+# The community gallery (docs/contribute/gallery.md). Add an entry after reviewing a submission.
+# Required: title, by, question, data, link (a path in this repository or a full web address)
+
+- title: Substantia nigra cell-type annotation
+  by: CRN Cloud Team
+  question: Which cell types can be confidently identified in the substantia nigra, including dopaminergic neurons?
+  data: cohort-pmdbs-sc-rnaseq
+  link: case_studies/SN_CellType_Annotation

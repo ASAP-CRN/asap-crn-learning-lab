@@ -1,0 +1,152 @@
+name: Contribute an analysis
+description: Share a notebook or analysis built with CRN Cloud data for the community gallery.
+title: "[Contribution]: "
+labels: ["contribution", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing your work! The CRN Cloud Team reviews each request and adds it to the
+        [community gallery](https://asap-crn.github.io/asap-crn-learning-lab/contribute/gallery.html) with credit to you.
+
+        > ⚠️ **This request is public.** CRN Cloud data is controlled-access. Share code and links only, never data,
+        > sample or subject IDs, screenshots of results tables, or notebook outputs.
+
+        Want others to be able to rerun it? See the
+        [Reusable Analysis Checklist](https://docs.google.com/document/d/1-831c3OhPsCxlicgp9RCQfgmvcMNL7r2bew2hO1ohg0/edit)
+        and the [video](https://youtu.be/zmuCw3Z9dc8). Neither is required to submit.
+
+  # ── About the analysis ──────────────────────────────────────────
+  - type: input
+    id: title
+    attributes:
+      label: Analysis title
+      description: A short, descriptive name for the gallery.
+      placeholder: "e.g. Microglia subclustering in PMDBS snRNA-seq"
+    validations:
+      required: true
+
+  - type: input
+    id: link
+    attributes:
+      label: Link to your notebook or repository
+      description: Must be publicly viewable. A GitHub repository or tagged release is best.
+      placeholder: "https://github.com/your-name/your-repo"
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What does it do?
+      description: One to three sentences. What question does it answer, and what does it produce?
+      placeholder: "Clusters microglia from the PMDBS snRNA-seq collection and tests for PD-associated state shifts. Produces UMAPs and a marker table."
+    validations:
+      required: true
+
+  - type: input
+    id: finder_question
+    attributes:
+      label: Analysis finder question (if any)
+      description: If it answers a question in the [analysis finder](https://asap-crn.github.io/asap-crn-learning-lab/analyze/index.html), paste the question here.
+    validations:
+      required: false
+
+  # ── Data and environment ────────────────────────────────────────
+  - type: input
+    id: release
+    attributes:
+      label: CRN Cloud release
+      description: The release version you used, so others can reproduce it.
+      placeholder: "e.g. v6.0.0"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: data_source
+    attributes:
+      label: Data used
+      description: Select all that apply.
+      options:
+        - label: PMDBS (postmortem brain)
+        - label: Mouse brain
+        - label: In vitro
+        - label: Raw submitted data (Requester Pays)
+        - label: Other (describe in "Anything else")
+
+  - type: input
+    id: collections
+    attributes:
+      label: Data collections or assay types
+      description: Name the specific collections or assays, if you know them.
+      placeholder: "e.g. PMDBS snRNA-seq, Mouse spatial transcriptomics"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - Python
+        - R
+        - Both
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: reusability
+    attributes:
+      label: Reusability (optional)
+      description: Tick what applies. These help reviewers and users, but none are required.
+      options:
+        - label: Includes an environment file with pinned versions (requirements.txt, environment.yml, or renv.lock)
+        - label: Includes a README with setup and usage steps
+        - label: Runs top to bottom after a kernel restart
+        - label: Has a license file
+        - label: Published as a GitHub release (or has a Zenodo DOI)
+        - label: Someone else has rerun it in a fresh workspace
+
+  # ── Credit ──────────────────────────────────────────────────────
+  - type: input
+    id: credit
+    attributes:
+      label: How should we credit you?
+      description: Names and affiliations as they should appear in the gallery. Add ORCID iDs if you'd like.
+      placeholder: "Jane Doe (University of X), ORCID 0000-0000-0000-0000"
+    validations:
+      required: true
+
+  - type: input
+    id: citation
+    attributes:
+      label: Related paper, preprint, or DOI (optional)
+    validations:
+      required: false
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: Known limitations, compute requirements, or anything reviewers should know.
+    validations:
+      required: false
+
+  # ── Required confirmations ──────────────────────────────────────
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Data safety confirmation
+      description: All are required before we can review your submission.
+      options:
+        - label: I cleared all notebook outputs before sharing.
+          required: true
+        - label: My code, comments, and file names contain no sample or subject IDs.
+          required: true
+        - label: I have not included any data files, subsets, or metadata tables.
+          required: true
+        - label: My code contains no credentials, tokens, or keys.
+          required: true
+        - label: I'm happy for this to be listed publicly in the community gallery with credit to me.
+          required: true

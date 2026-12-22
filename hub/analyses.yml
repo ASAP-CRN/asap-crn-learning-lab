@@ -1,0 +1,174 @@
+# The analysis finder (docs/analyze). One entry per question a researcher might have.
+#
+# Required: question, topic, summary, data
+# With a notebook, also: level, compute, notebooks (label + path in this repository)
+# Leave out `notebooks` to list an idea that needs one.
+# Optional: keywords (comma-separated). Extra words the finder's search matches but
+#           doesn't show, such as synonyms, regions, and cell types the card doesn't name.
+#
+# topic:    orient | celltypes | disease | spatial | genetics
+# level:    Beginner | Intermediate | Advanced
+# compute:  standard | highmem | gpu   (the largest app the notebooks need)
+
+- question: Load a dataset and see what's in it
+  topic: orient
+  summary: Connect to the PMDBS cohort, preview its metadata and QC plots, and open the AnnData object.
+  keywords: getting started, first notebook, single-cell, snRNA-seq, scRNA-seq, h5ad, scanpy, Seurat, QC, quality control
+  level: Beginner
+  language: [Python, R]
+  compute: standard
+  data: Human brain sc/snRNA-seq (cohort-pmdbs-sc-rnaseq)
+  file: asap-cohort.final.h5ad and final_metadata.csv
+  tested: CRN Release v6.0.0
+  notebooks:
+    - {label: Guided workshop, path: tutorials/Workshops/00_pilot_workshop_series/01_getting_started.ipynb}
+    - {label: Python sample, path: tutorials/Sample_Notebooks/Py3_Explore_ASAP_CRN_Data.ipynb}
+    - {label: R sample, path: tutorials/Sample_Notebooks/R_Explore_ASAP_CRN_Data.ipynb}
+
+- question: Explore one brain region across the cohort
+  topic: orient
+  summary: Add sample and clinical metadata to the cells, subset to prefrontal cortex, and compare samples, cell types, and gene expression.
+  keywords: prefrontal cortex, PFC, brain region, subset, clinical metadata, cell types, UMAP, snRNA-seq, scanpy
+  level: Beginner
+  language: [Python]
+  compute: highmem
+  data: Human brain sc/snRNA-seq (cohort-pmdbs-sc-rnaseq)
+  file: asap-cohort.final.h5ad and merged_cleaned_unfiltered.h5ad
+  before: Workshop notebook 01
+  machine: At least 32 GB of memory; about 25 minutes to run
+  tested: CRN Release v6.0.0
+  notebooks:
+    - {label: Workshop notebook 02, path: tutorials/Workshops/00_pilot_workshop_series/02_data_exploration.ipynb}
+
+- question: Build one clean table of sample and clinical metadata
+  topic: orient
+  summary: Merge the SAMPLE, SUBJECT, CLINPATH, CONDITION, and ASSAY tables into one row per sample, checking that no samples are added or lost.
+  keywords: metadata, clinical, pathology, study design, assay, merge, harmonize, harmonise, one row per sample, duplicates, pandas, data cleaning
+  level: Beginner
+  language: [Python]
+  compute: standard
+  data: Any cohort with SAMPLE, SUBJECT, CLINPATH, CONDITION, and ASSAY tables; built for PMDBS sc/snRNA-seq
+  file: metadata/SAMPLE.csv, SUBJECT.csv, CLINPATH.csv, CONDITION.csv, and ASSAY.csv
+  tested: CRN Release v6.0.0
+  notebooks:
+    - {label: Open notebook, path: tutorials/Metadata_Assembly/Assembling_CRN_Metadata.ipynb}
+    - {label: Read me, path: tutorials/Metadata_Assembly/README.md}
+
+- question: Find which genes differ between PD and control
+  topic: disease
+  summary: Sum counts per sample and cell type (pseudobulk), then run a simple case-control comparison with volcano plots.
+  keywords: differential expression, DEG, DE, volcano, case-control, Parkinson's, Parkinsons, PD, disease, prefrontal cortex
+  level: Intermediate
+  language: [Python]
+  compute: highmem
+  data: Prefrontal cortex subset of the PMDBS cohort
+  before: Workshop notebook 02, which creates the input file
+  tested: CRN Release v6.0.0
+  note: This is a teaching example. For a study, use a dedicated method such as DESeq2, edgeR, or limma-voom on the pseudobulk counts.
+  notebooks:
+    - {label: Workshop notebook 03, path: tutorials/Workshops/00_pilot_workshop_series/03_downstream_analysis.ipynb}
+
+- question: Compare cell type proportions between groups
+  topic: disease
+  summary: Plot cell type counts and proportions by primary diagnosis, including subtypes. Covered in section 4 of the notebook.
+  keywords: cell type composition, abundance, proportions, diagnosis, subtypes, Parkinson's, PD, disease, prefrontal cortex
+  level: Intermediate
+  language: [Python]
+  compute: highmem
+  data: Prefrontal cortex subset of the PMDBS cohort
+  before: Workshop notebook 02, which creates the input file
+  tested: CRN Release v6.0.0
+  note: Proportions also reflect dissection and cell recovery, so a difference isn't proof of cell loss.
+  notebooks:
+    - {label: Workshop notebook 03, path: tutorials/Workshops/00_pilot_workshop_series/03_downstream_analysis.ipynb}
+
+- question: Study a rare cell population
+  topic: celltypes
+  summary: Subset a region, recover all genes, annotate with MapMyCells, and integrate with scVI and scANVI. The example is dopaminergic neurons in the substantia nigra.
+  keywords: dopaminergic, dopamine, DA neurons, substantia nigra, SN, midbrain, rare cells, annotation, integration, batch correction, GPU
+  level: Advanced
+  language: [Python]
+  compute: gpu
+  data: Human brain sc/snRNA-seq, any region
+  file: final.h5ad and merged_cleaned_unfiltered.h5ad
+  machine: n1-highmem-16 for part 1, then n1-standard-32 with a T4 GPU for part 2; 500 GB disk
+  tested: CRN Release v6.0.0
+  notebooks:
+    - {label: Part 1 (CPU), path: tutorials/Rare_Celltype_Analysis/01_cpu_subset_and_annotate.ipynb}
+    - {label: Part 2 (GPU), path: tutorials/Rare_Celltype_Analysis/02_gpu_integrate_and_export.ipynb}
+    - {label: Read me, path: tutorials/Rare_Celltype_Analysis/readME.md}
+
+- question: Annotate cell types in the substantia nigra
+  topic: celltypes
+  summary: A complete case study, from selecting samples to MapMyCells labels, marker checks, and pseudobulk files.
+  keywords: dopaminergic, dopamine, DA neurons, substantia nigra, SN, midbrain, cell typing, annotation, marker genes, QC, case study
+  level: Advanced
+  language: [Python]
+  compute: highmem
+  data: Substantia nigra samples from the PMDBS cohort
+  machine: n1-highmem-16 with a 500 GB disk
+  tested: CRN Release v6.0.0
+  notebooks:
+    - {label: 1. Setup, path: case_studies/SN_CellType_Annotation/sn_celltyping__part01_setup.ipynb}
+    - {label: 2. Processing, path: case_studies/SN_CellType_Annotation/sn_celltyping__part02_processing.ipynb}
+    - {label: 3. MapMyCells, path: case_studies/SN_CellType_Annotation/sn_celltyping__part03_mapmycells.ipynb}
+
+- question: Load and plot spatial data
+  topic: spatial
+  summary: Open Visium and GeoMx datasets, check their spatial coordinates, and make first plots.
+  keywords: spatial, Visium, GeoMx, coordinates, squidpy, middle temporal gyrus, MTG, tissue
+  level: Beginner
+  language: [Python]
+  compute: standard
+  data: scherzer-pmdbs-spatial-visium-mtg and edwards-pmdbs-spatial-geomx-th
+  file: team-scherzer.final.h5ad and team-edwards.final.h5ad
+  tested: CRN Release v6.0.0
+  note: Covers loading and plotting only, not normalization, clustering, or differential expression.
+  notebooks:
+    - {label: Open notebook, path: tutorials/Spatial_RNAseq/01_load_spatial_data_visium_geomx.ipynb}
+
+- question: Link samples to GP2 genetic data
+  topic: genetics
+  summary: Match CRN samples to GP2 participants and see who has genotyping array (NBA) or whole genome (WGS) data.
+  keywords: genetics, genetic, genotype, genotyping, NeuroBooster array, NBA, whole genome sequencing, WGS, participant matching, interoperability
+  level: Intermediate
+  language: [Python]
+  compute: standard
+  data: PMDBS sc/snRNA-seq metadata and GP2 release 12
+  before: The metadata table notebook above, and approved GP2 Tier 2 access
+  tested: CRN Release v6.0.0 and GP2 release 12
+  notebooks:
+    - {label: Open notebook, path: tutorials/GP2_CRN_Interoperability/GP2_ASAPCRN_Interoperability.ipynb}
+    - {label: Read me, path: tutorials/GP2_CRN_Interoperability/README.md}
+
+# Ideas without a notebook. The data exists, and a contribution would fill the gap.
+
+- question: Run pathway enrichment on PD genes
+  topic: disease
+  summary: Take the differential expression results from workshop notebook 03 and test which pathways are affected.
+  keywords: pathway enrichment, gene set, GSEA, GO, gene ontology, KEGG, Reactome, differential expression
+  data: Output of workshop notebook 03
+
+- question: Compare PD and control in bulk RNA-seq
+  topic: disease
+  summary: Test disease differences in bulk brain tissue, or check single-cell findings against it.
+  keywords: bulk RNA-seq, differential expression, DESeq2, edgeR, validation, tissue
+  data: pmdbs-bulk-rnaseq collection
+
+- question: Compare spatial regions or cell layers
+  topic: spatial
+  summary: Go beyond loading, with normalization, region comparison, or mapping single-cell types onto Visium spots.
+  keywords: spatial, Visium, normalization, deconvolution, cell2location, spot mapping, cortical layers, regions
+  data: pmdbs-spatial-rnaseq and mouse-spatial-rnaseq collections
+
+- question: Compare mouse models with human brain
+  topic: genetics
+  summary: Check whether changes in a PD mouse model match those in human tissue.
+  keywords: mouse model, cross-species, orthologs, translation, single-cell, snRNA-seq
+  data: mouse-sc-rnaseq and pmdbs-sc-rnaseq collections
+
+- question: Explore open chromatin in single cells
+  topic: genetics
+  summary: Use single-nucleus ATAC-seq to ask which regulatory regions are active in each cell type.
+  keywords: ATAC-seq, snATAC-seq, chromatin accessibility, peaks, regulatory regions, enhancers, Signac, ArchR, epigenomics
+  data: voet-pmdbs-sn-atacseq-10x

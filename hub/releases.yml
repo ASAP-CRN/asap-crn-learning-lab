@@ -1,0 +1,186 @@
+# CRN Cloud releases the Learning Lab notebooks were tested against.
+# Keep in step with RELEASE_COMPATIBILITY.md, and with `tested` in hub/analyses.yml.
+# (Moved from .github/workflows/release.yml: GitHub tries to run every file in that folder as a workflow.)
+
+current_release: v6.0.0
+
+releases:
+  - id: v6.0.0
+    tag: crn-v6.0
+    status: current
+    validated_on: 2026-12-22
+    notes: Current supported release
+    workspaces:
+      - name: ASAP CRN Learning Lab Workspace V6
+        link: https://workbench.verily.com/workspaces/asap-crn-learning-lab-ws-v6
+        notes: Primary recommended workspace
+    data_collections:
+      - name: PMDBS Single-cell RNAseq Collection V4
+        link: https://workbench.verily.com/data-collections/asap-crn-pmdbs-scrnaseq-collection
+        notes: Workspace resource 01_PMDBS/pmdbs-sc-rnaseq-v4
+      - name: PMDBS Spatial RNAseq Collection V1
+        link: https://workbench.verily.com/data-collections/asap-crn-pmdbs-spatial-rnaseq-collection
+        notes: Workspace resource 01_PMDBS/pmdbs-spatial-rnaseq-v1
+    tutorials:
+      - notebook: tutorials/Workshops/00_pilot_workshop_series/
+        datasets: [cohort-pmdbs-sc-rnaseq]
+        workspace: ASAP CRN Learning Lab Workspace V6
+        data_collection: PMDBS Single-cell RNAseq Collection V4
+        status: supported
+        notes: Guided workshop series. Notebooks 02 and 03 need at least 32 GB of memory
+      - notebook: tutorials/Sample_Notebooks/
+        datasets: [cohort-pmdbs-sc-rnaseq]
+        workspace: ASAP CRN Learning Lab Workspace V6
+        data_collection: PMDBS Single-cell RNAseq Collection V4
+        status: supported
+        notes: Example notebooks in Python and R
+      - notebook: tutorials/Spatial_RNAseq/01_load_spatial_data_visium_geomx.ipynb
+        datasets: [edwards-pmdbs-spatial-geomx-th, scherzer-pmdbs-spatial-visium-mtg]
+        workspace: ASAP CRN Learning Lab Workspace V6
+        data_collection: PMDBS Spatial RNAseq Collection V1
+        status: supported
+        notes: Loading and plotting Visium and GeoMx datasets
+      - notebook: tutorials/Metadata_Assembly/
+        datasets: [cohort-pmdbs-sc-rnaseq]
+        workspace: ASAP CRN Learning Lab Workspace V6
+        data_collection: PMDBS Single-cell RNAseq Collection V4
+        status: supported
+        notes: Merges SAMPLE, SUBJECT, CLINPATH, CONDITION, and ASSAY tables
+      - notebook: tutorials/Rare_Celltype_Analysis/
+        datasets: [cohort-pmdbs-sc-rnaseq]
+        workspace: ASAP CRN Learning Lab Workspace V6
+        data_collection: PMDBS Single-cell RNAseq Collection V4
+        status: supported
+        notes: Part 1 on n1-highmem-16, part 2 on n1-standard-32 with a T4 GPU; 500 GB disk
+      - notebook: tutorials/GP2_CRN_Interoperability/
+        datasets: [cohort-pmdbs-sc-rnaseq, GP2 release 12]
+        workspace: GP2 x ASAP CRN workspace
+        data_collection: PMDBS Single-cell RNAseq Collection V4
+        status: supported
+        notes: Requires GP2 Tier 2 access. Run Metadata_Assembly first
+      - notebook: case_studies/SN_CellType_Annotation/
+        datasets: [cohort-pmdbs-sc-rnaseq]
+        workspace: ASAP CRN Learning Lab Workspace V6
+        data_collection: PMDBS Single-cell RNAseq Collection V4
+        status: supported
+        notes: Substantia nigra cell type annotation. n1-highmem-16 with a 500 GB disk
+    changelog:
+      added:
+        - Added CRN Release v6.0.0 compatibility for all seven tutorials and case studies
+        - Added the ASAP CRN Learning Lab Workspace V6 and PMDBS Single-cell RNAseq Collection V4
+        - Added removal of reference spike-in cells (is_spike_in) to the single-cell notebooks
+      updated:
+        - Updated notebook paths for the v6.0.0 resource layout (01_PMDBS, pmdbs-sc-rnaseq-v4)
+        - Updated Metadata_Assembly to merge SAMPLE, SUBJECT, CLINPATH, CONDITION, and ASSAY, with a one-row-per-key check
+        - Updated SN_CellType_Annotation to the HMBA Basal Ganglia taxonomy, with comparison to the pipeline's labels
+        - Updated Rare_Celltype_Analysis GPU app to n1-standard-32 with a T4
+      changed:
+        - Marked CRN Release v6.0.0 as current and moved v5 to archived
+
+  - id: v5
+    tag: crn-v5.0
+    status: archived
+    validated_on: 2026-06-11
+    notes: Previous supported release. Check out tag crn-v5.0 to run these versions
+    workspaces:
+      - name: ASAP CRN Learning Lab Workspace V5
+        link: https://workbench.verily.com/workspaces/asap-crn-learning-lab-ws-v5
+        notes: Primary recommended workspace
+    data_collections:
+      - name: PMDBS Single-cell RNAseq Collection V3
+        link: https://workbench.verily.com/data-collections/asap-crn-pmdbs-scrnaseq-collection
+        notes: Recommended collection for PMDBS sc/snRNA-seq tutorials
+      - name: PMDBS Spatial RNAseq Collection V1
+        link: https://workbench.verily.com/data-collections/asap-crn-pmdbs-spatial-rnaseq-collection
+        notes: Recommended collection for PMDBS spatial RNA-seq tutorials
+    tutorials:
+      - notebook: tutorials/Workshops/00_pilot_workshop_series/
+        datasets: [cohort-pmdbs-sc-rnaseq]
+        workspace: ASAP CRN Learning Lab Workspace V5
+        data_collection: PMDBS Single-cell RNAseq Collection V3
+        status: supported
+        notes: Guided workshop series. Notebooks 02 and 03 need at least 32 GB of memory
+      - notebook: tutorials/Sample_Notebooks/
+        datasets: [cohort-pmdbs-sc-rnaseq]
+        workspace: ASAP CRN Learning Lab Workspace V5
+        data_collection: PMDBS Single-cell RNAseq Collection V3
+        status: supported
+        notes: Example notebooks in Python and R
+      - notebook: tutorials/Spatial_RNAseq/01_load_spatial_data_visium_geomx.ipynb
+        datasets: [edwards-pmdbs-spatial-geomx-th, scherzer-pmdbs-spatial-visium-mtg]
+        workspace: ASAP CRN Learning Lab Workspace V5
+        data_collection: PMDBS Spatial RNAseq Collection V1
+        status: supported
+        notes: Loading and plotting Visium and GeoMx datasets
+      - notebook: tutorials/Metadata_Assembly/
+        datasets: [cohort-pmdbs-sc-rnaseq]
+        workspace: ASAP CRN Learning Lab Workspace V5
+        data_collection: PMDBS Single-cell RNAseq Collection V3
+        status: supported
+        notes: Tested on CRN Release v5.0.0. Merges SAMPLE, SUBJECT, and CLINPATH tables
+      - notebook: tutorials/Rare_Celltype_Analysis/
+        datasets: [cohort-pmdbs-sc-rnaseq]
+        workspace: ASAP CRN Learning Lab Workspace V5
+        data_collection: PMDBS Single-cell RNAseq Collection V3
+        status: supported
+        notes: Tested on CRN Release v5.0.0. Part 1 on a CPU app, part 2 on a GPU app
+      - notebook: tutorials/GP2_CRN_Interoperability/
+        datasets: [cohort-pmdbs-sc-rnaseq, GP2 release 12]
+        workspace: ASAP CRN Learning Lab Workspace V5
+        data_collection: PMDBS Single-cell RNAseq Collection V3
+        status: supported
+        notes: Tested on CRN Release v5.0.0. Requires GP2 Tier 2 access. Run Metadata_Assembly first
+      - notebook: case_studies/SN_CellType_Annotation/
+        datasets: [cohort-pmdbs-sc-rnaseq]
+        workspace: ASAP CRN Learning Lab Workspace V5
+        data_collection: PMDBS Single-cell RNAseq Collection V3
+        status: supported
+        notes: Substantia nigra cell type annotation. n1-highmem-16 with a 500 GB disk
+    changelog:
+      added:
+        - Added support for PMDBS Spatial RNA-seq tutorial against CRN Release v5
+        - Added recommended Verily Workbench workspace links for v5
+        - Added Metadata_Assembly, Rare_Celltype_Analysis, and GP2_CRN_Interoperability tutorials, tested on CRN Release v5.0.0
+        - Added the Learning Lab site's analysis finder, data guide, and contribution form
+      updated:
+        - Updated dataset references for the v3 PMDBS cohort dataset
+        - Updated recommended Verily Workbench workspace links for v5
+      changed:
+        - Standardized tutorial references to release-based data collections
+        - Corrected tutorial paths to full repository paths
+
+  - id: v4
+    tag: crn-v4.0
+    status: archived
+    validated_on: 2026-04-24
+    notes: Historical release
+    workspaces:
+      - name: ASAP CRN Learning Lab Workspace V4
+        link: https://workbench.verily.com/workspaces/asap-crn-reference-workspace-v4
+        notes: Primary recommended workspace
+    data_collections:
+      - name: PMDBS Single-cell RNAseq Collection V3
+        link: https://workbench.verily.com/data-collections/asap-crn-pmdbs-scrnaseq-collection
+        notes: Recommended collection for v4 tutorials
+    tutorials:
+      - notebook: tutorials/Workshops/00_pilot_workshop_series/
+        datasets: [asap-cohort-pmdbs-sc-rnaseq]
+        workspace: ASAP CRN Learning Lab Workspace V4
+        data_collection: PMDBS Single-cell RNAseq Collection V3
+        status: supported
+        notes: Primary onboarding notebooks
+      - notebook: case_studies/SN_CellType_Annotation/
+        datasets: [asap-cohort-pmdbs-sc-rnaseq]
+        workspace: ASAP CRN Learning Lab Workspace V4
+        data_collection: PMDBS Single-cell RNAseq Collection V3
+        status: supported
+        notes: Brain-region subsetting workflow
+    changelog:
+      added:
+        - Added support for PMDBS scRNA-seq tutorials against CRN Release v4
+        - Added recommended Verily Workbench workspace links for v4
+      updated:
+        - Updated dataset references for the v3 PMDBS cohort dataset
+        - Updated recommended data collections to current Verily Workbench resources
+      changed:
+        - Standardized tutorial references to release-based data collections
