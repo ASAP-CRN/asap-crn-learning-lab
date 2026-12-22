@@ -1,0 +1,1765 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learn to find, analyze, and share Parkinson's disease data from the ASAP CRN Cloud">
+      
+      
+      
+        <link rel="canonical" href="https://asap-crn.github.io/asap-crn-learning-lab/pipeline/by-data-type/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../../contribute/">
+      
+      
+      <link rel="icon" href="../../images/favicon_ASAP-CRN.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.30">
+    
+    
+      
+        <title>Other data types - ASAP CRN Learning Lab</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.3cba04c6.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/rosetta-stone.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/hub.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#how-other-data-types-were-processed" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="ASAP CRN Learning Lab" class="md-header__button md-logo" aria-label="ASAP CRN Learning Lab" data-md-component="logo">
+      
+  <img src="../../images/ASAP-CRN_logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ASAP CRN Learning Lab
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Other data types
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ASAP-CRN/asap-crn-learning-lab" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    asap-crn-learning-lab
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../start/" class="md-tabs__link">
+          
+  
+  Start
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../data-guide/" class="md-tabs__link">
+          
+  
+  Data guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../analyze/" class="md-tabs__link">
+          
+  
+  Analyze
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contribute/" class="md-tabs__link">
+          
+  
+  Contribute
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../troubleshooting/" class="md-tabs__link">
+          
+  
+  Help
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="ASAP CRN Learning Lab" class="md-nav__button md-logo" aria-label="ASAP CRN Learning Lab" data-md-component="logo">
+      
+  <img src="../../images/ASAP-CRN_logo.png" alt="logo">
+
+    </a>
+    ASAP CRN Learning Lab
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ASAP-CRN/asap-crn-learning-lab" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    asap-crn-learning-lab
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Start
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Start
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Your first notebook
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/videos/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Training videos
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    What is CRN Cloud?
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/requesting-data-access/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Request data access
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Verily Workbench
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            Verily Workbench
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workbench/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Workspaces and billing
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workbench/github/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Connect GitHub
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workbench/apps/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Apps
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workbench/resources/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Resources
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workbench/custom-apps/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Custom apps
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Data guide
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Data guide
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Choose your data
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data-guide/metadata-columns/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Metadata columns
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../outputs/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Single-cell RNA-seq files (Release v6.0.0)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Rosetta Stone
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            Rosetta Stone
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rosetta-stone/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rosetta-stone/datasets/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Dataset Finder
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rosetta-stone/collections/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Collection Manifest
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rosetta-stone/releases/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Release View
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Analyze
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Analyze
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../analyze/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Choose a notebook
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tutorials and case studies
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    How the data was processed
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            How the data was processed
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Single-cell RNA-seq (Release v6.0.0)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Other data types
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Other data types
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#find-your-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      Find your pipeline
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-differs-between-data-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      What differs between data types
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bulk-rna-seq" class="md-nav__link">
+    <span class="md-ellipsis">
+      Bulk RNA-seq
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spatial" class="md-nav__link">
+    <span class="md-ellipsis">
+      Spatial
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visium-with-single-cell" class="md-nav__link">
+    <span class="md-ellipsis">
+      Visium with single-cell
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#single-nucleus-atac-seq" class="md-nav__link">
+    <span class="md-ellipsis">
+      Single-nucleus ATAC-seq
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#single-cell-rna-seq-parse-biosciences" class="md-nav__link">
+    <span class="md-ellipsis">
+      Single-cell RNA-seq, Parse Biosciences
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#single-cell-rna-seq-mouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      Single-cell RNA-seq, mouse
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Contribute
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Contribute
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contribute/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Contribute an analysis
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contribute/gallery/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Community gallery
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../github/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Work with GitHub
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Help
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Help
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Troubleshooting
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Glossary
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#find-your-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      Find your pipeline
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-differs-between-data-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      What differs between data types
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bulk-rna-seq" class="md-nav__link">
+    <span class="md-ellipsis">
+      Bulk RNA-seq
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spatial" class="md-nav__link">
+    <span class="md-ellipsis">
+      Spatial
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visium-with-single-cell" class="md-nav__link">
+    <span class="md-ellipsis">
+      Visium with single-cell
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#single-nucleus-atac-seq" class="md-nav__link">
+    <span class="md-ellipsis">
+      Single-nucleus ATAC-seq
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#single-cell-rna-seq-parse-biosciences" class="md-nav__link">
+    <span class="md-ellipsis">
+      Single-cell RNA-seq, Parse Biosciences
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#single-cell-rna-seq-mouse" class="md-nav__link">
+    <span class="md-ellipsis">
+      Single-cell RNA-seq, mouse
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+    <a href="https://github.com/ASAP-CRN/asap-crn-learning-lab/edit/main/docs/pipeline/by-data-type.md" title="Edit this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-2m10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1 2.1 2.1Z"/></svg>
+    </a>
+  
+  
+
+
+<div class="hub-where" role="img" aria-label="Where you work for this guide: Verily Workbench"><span class="hub-where__label">Where you work for this guide:</span><span class="hub-where__item">CRN Cloud Explorer</span><svg class="hub-arrow" aria-hidden="true" width="24" height="16" viewBox="0 0 24 16"><path d="M2 8h20"/><path d="m15 2 7 6-7 6"/></svg><span class="hub-where__item is-used hub-workbench">Verily Workbench</span><svg class="hub-arrow" aria-hidden="true" width="28" height="16" viewBox="0 0 28 16"><path d="M2 8h24"/><path d="m19 2 7 6-7 6"/><path d="M9 2 2 8l7 6"/></svg><span class="hub-where__item">GitHub</span></div>
+
+<h1 id="how-other-data-types-were-processed">How other data types were processed<a class="headerlink" href="#how-other-data-types-were-processed" title="Permanent link">&para;</a></h1>
+<p><strong>Working with human brain single-cell RNA-seq?</strong> It has a full guide, covering every processing step, threshold, and output.</p>
+<p><a class="hub-button" href="../">Open the single-cell RNA-seq guide</a></p>
+<p>Every other data type has its own pipeline on GitHub, with its own version number. Advice for one type often doesn't apply to another.</p>
+<h2 id="find-your-pipeline">Find your pipeline<a class="headerlink" href="#find-your-pipeline" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Data type</th>
+<th>Pipeline on GitHub</th>
+<th>Version</th>
+<th>CRN Release</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#bulk-rna-seq"><strong>Bulk RNA-seq</strong></a></td>
+<td><a href="https://github.com/ASAP-CRN/bulk-rnaseq-wf">bulk-rnaseq-wf</a></td>
+<td>Human <code>v1.1.1</code>, cultured cells <code>v2.0.0</code>, mouse <code>v3.0.0</code></td>
+<td><code>v5.1.0</code></td>
+</tr>
+<tr>
+<td><a href="#spatial"><strong>Spatial (Visium, GeoMx)</strong></a></td>
+<td><a href="https://github.com/ASAP-CRN/spatial-transcriptomics-wf">spatial-transcriptomics-wf</a></td>
+<td>Visium <code>v1.0.0</code> or <code>v1.0.1</code>, GeoMx <code>v1.0.0</code></td>
+<td><code>v5.1.0</code></td>
+</tr>
+<tr>
+<td><a href="#visium-with-single-cell"><strong>Visium with single-cell</strong></a></td>
+<td><a href="https://github.com/ASAP-CRN/spatial-sc-rnaseq-integration-wf">spatial-sc-rnaseq-integration-wf</a></td>
+<td><code>v1.0.0</code></td>
+<td>See GitHub</td>
+</tr>
+<tr>
+<td><a href="#single-nucleus-atac-seq"><strong>Single-nucleus ATAC-seq</strong></a></td>
+<td><a href="https://github.com/ASAP-CRN/sc-atacseq-wf">sc-atacseq-wf</a></td>
+<td><code>v1.0.0</code></td>
+<td><code>v5.1.0</code></td>
+</tr>
+<tr>
+<td><a href="#single-cell-rna-seq-parse-biosciences"><strong>Parse single-nucleus RNA-seq</strong></a></td>
+<td><a href="https://github.com/ASAP-CRN/split-pipe-wf">split-pipe-wf</a></td>
+<td><code>v1.0.0</code></td>
+<td><code>v6.0.0</code></td>
+</tr>
+<tr>
+<td><a href="#single-cell-rna-seq-mouse"><strong>Mouse single-cell RNA-seq</strong></a></td>
+<td><a href="https://github.com/ASAP-CRN/sc-rnaseq-wf">sc-rnaseq-wf</a></td>
+<td><code>v4.0.0</code> or <code>v4.1.0</code></td>
+<td><code>v5.1.0</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>CRN Release</strong> is the release these versions were checked against. For the version behind each dataset, see the <a href="../../rosetta-stone/collections/">Collection Manifest</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Pipeline and release numbers are separate</p>
+<p>Pipeline <code>v5.0.0</code> for single-cell RNA-seq isn't the same thing as CRN Release <code>v5.0.0</code>. When you cite the data, give the data type, the pipeline version, and the CRN Release.</p>
+</div>
+<h2 id="what-differs-between-data-types">What differs between data types<a class="headerlink" href="#what-differs-between-data-types" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Single-cell RNA-seq</th>
+<th>ATAC-seq</th>
+<th>Spatial</th>
+<th>Bulk RNA-seq</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Each row is</strong></td>
+<td>A cell</td>
+<td>A cell</td>
+<td>A spot (Visium) or segment (GeoMx), which can hold many cells</td>
+<td>A sample</td>
+</tr>
+<tr>
+<td><strong>Cell type labels</strong></td>
+<td>Yes</td>
+<td>Yes, inferred from open chromatin</td>
+<td>Not for single cells. <a href="#visium-with-single-cell">Estimated per spot</a> for Visium</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Teams combined</strong></td>
+<td>Yes</td>
+<td>Yes, though it has one dataset so far</td>
+<td>No, each team is processed separately</td>
+<td>Only to compare results across teams</td>
+</tr>
+<tr>
+<td><strong>Compares cases and controls</strong></td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Reference cells to remove</strong></td>
+<td>Yes, in human 10x data</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<h2 id="bulk-rna-seq">Bulk RNA-seq<a class="headerlink" href="#bulk-rna-seq" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Processing:</strong> reads are trimmed, then counted in one or both of two ways. <code>alignment_mode</code> uses STAR and Salmon, and <code>mapping_mode</code> uses Salmon alone. File names include the mode.</li>
+<li><strong>Open first:</strong> the files ending in <code>pydeseq2_significant_genes.csv</code> for results, or <code>dds.pkl</code> for the counts and model in Python.</li>
+<li><strong>Watch for:</strong> this pipeline does compare cases with controls. Genes are listed as significant at an adjusted p-value below 0.05 and an absolute log2 fold change above 1. Check that comparison fits your question, and don't mix results from the two modes.</li>
+</ul>
+<p><a class="hub-more" href="https://github.com/ASAP-CRN/bulk-rnaseq-wf">Bulk RNA-seq pipeline on GitHub</a></p>
+<h2 id="spatial">Spatial<a class="headerlink" href="#spatial" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Visium processing:</strong> Space Ranger, then filtering, clustering, and a search for genes whose expression depends on location. By default, spots need at least 5,000 counts and 3,000 genes.</li>
+<li><strong>GeoMx processing:</strong> segments and genes with weak signal are removed, then segments are normalized and clustered.</li>
+<li><strong>Open first:</strong> <code>final.h5ad</code> for either type. For Visium, <code>moran_top_10_variable_genes.csv</code> lists the top location-dependent genes.</li>
+<li><strong>Watch for:</strong> clusters group spots or segments, not cells. Don't read a cluster as a cell type.</li>
+</ul>
+<p><a class="hub-more" href="https://github.com/ASAP-CRN/spatial-transcriptomics-wf">Spatial pipelines on GitHub</a></p>
+<h2 id="visium-with-single-cell">Visium with single-cell<a class="headerlink" href="#visium-with-single-cell" title="Permanent link">&para;</a></h2>
+<p>A Visium spot can hold many cells. This pipeline estimates how much of each cell type is in every spot, using the CRN single-cell data as its reference.</p>
+<ul>
+<li><strong>Processing:</strong> Cell2location learns what each cell type looks like from human single-cell data, then maps those types onto each Visium sample. Spots are clustered by their cell type mix, not by gene expression.</li>
+<li><strong>Open first:</strong> <code>deconvoluted_clustered.h5ad</code>, one per sample.</li>
+<li><strong>Watch for:</strong> the values are estimates for a spot, not labels for single cells. GeoMx isn't covered.</li>
+</ul>
+<p><a class="hub-more" href="https://github.com/ASAP-CRN/spatial-sc-rnaseq-integration-wf">Visium and single-cell pipeline on GitHub</a></p>
+<h2 id="single-nucleus-atac-seq">Single-nucleus ATAC-seq<a class="headerlink" href="#single-nucleus-atac-seq" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Processing:</strong> Cell Ranger ATAC, then SnapATAC2 for quality control, MACS3 to call peaks, and <abbr title="A batch-correction and integration method that may be included for comparison alongside scVI/scANVI workflows.">Harmony</abbr> and PeakVI to combine samples.</li>
+<li><strong>Open first:</strong> <code>final.h5ad</code>, or <code>final_metadata.csv</code> for cell information only.</li>
+<li><strong>Watch for:</strong> cell types are inferred from open chromatin near genes, not measured expression, so they're less certain than RNA labels. Version <code>v1.0.0</code> matches cells to a cortex reference (SEA-AD), so types found only outside the cortex can be mislabeled.</li>
+</ul>
+<p><a class="hub-more" href="https://github.com/ASAP-CRN/sc-atacseq-wf/tree/sc_atacseq_analysis-v1.0.0">ATAC-seq pipeline on GitHub</a></p>
+<h2 id="single-cell-rna-seq-parse-biosciences">Single-cell RNA-seq, Parse Biosciences<a class="headerlink" href="#single-cell-rna-seq-parse-biosciences" title="Permanent link">&para;</a></h2>
+<p>One dataset, <code>voet-pmdbs-sn-rnaseq-parsebio</code>, was made with Parse Biosciences kits instead of 10x. It has its own pipeline, so the Cell Ranger and <abbr title="A tool used to remove technical background signal, such as ambient RNA contamination, from count matrices.">CellBender</abbr> steps in the single-cell guide don't apply.</p>
+<ul>
+<li><strong>Processing:</strong> reads are aligned and cells are called with Parse's <code>split-pipe</code>. Doublet, count, and gene filters match the 10x pipeline.</li>
+<li><strong>Open first:</strong> <code>DS_PMDBS_0038.merged.mmc.h5ad</code>. It has all genes, raw counts in <code>X</code>, and cell type labels.</li>
+<li><strong>Watch for:</strong> the two Parse runs are merged but not batch corrected. All Parkinson's and substantia nigra samples are in the second run, so correcting for run could remove real biology.</li>
+</ul>
+<p><a class="hub-more" href="https://github.com/ASAP-CRN/split-pipe-wf">Parse pipeline on GitHub</a></p>
+<h2 id="single-cell-rna-seq-mouse">Single-cell RNA-seq, mouse<a class="headerlink" href="#single-cell-rna-seq-mouse" title="Permanent link">&para;</a></h2>
+<p>The <a href="../">single-cell guide</a> covers mouse too, but describes pipeline <code>v5.0.0</code>. The mouse files recorded for CRN Release <code>v5.1.0</code> came from <code>v4.0.0</code> or <code>v4.1.0</code>, so check the <a href="../#what-changed-since-pipeline-v400">changes since v4.0.0</a> before you rely on a threshold or column name.</p>
+<p>Mouse data uses a mouse brain reference for cell types, and has no reference cells to remove.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12Z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Single-cell RNA-seq (Release v6.0.0)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Single-cell RNA-seq (Release v6.0.0)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../contribute/" class="md-footer__link md-footer__link--next" aria-label="Next: Contribute an analysis">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Contribute an analysis
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "content.tooltips", "content.action.edit", "toc.follow"], "search": "../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.fe8b6f2b.min.js"></script>
+      
+        <script src="../../javascripts/release-filter.js"></script>
+      
+        <script src="../../javascripts/dataset-filter.js"></script>
+      
+        <script src="../../javascripts/rosetta-stone.js"></script>
+      
+        <script src="../../javascripts/hub.js"></script>
+      
+    
+  </body>
+</html>
