@@ -11,7 +11,7 @@ Three ideas are worth knowing before anything else:
 
 ## Recap: How the pieces fit together
 
-![CRN Cloud ecosystem: CRN Cloud Explorer, Verily Workbench, and GitHub, all hosted on Google Cloud Platform](../images/crncloud_workflow.png){ width="80%" align="center" .shadow}
+<!-- hub:workflow -->
 
 | Pillar | Platform | What it's for |
 |---|---|---|
@@ -19,7 +19,7 @@ Three ideas are worth knowing before anything else:
 | **Data Utilization: Analysis & Sharing** | Verily Workbench | Analyze approved data, run notebooks and pipelines, collaborate |
 | **Resources & Documentation** | GitHub | Tutorials, workshops, pipeline code, and community contribution |
 
-All three sit on **Google Cloud Platform**, which hosts the data and handles backend access control underneath everything above.
+The data is stored on **Google Cloud**, which also controls who can open it. The Explorer describes the data and Workbench opens it. GitHub is separate: it holds notebooks and code, never data.
 
 !!! note "A note on naming"
     "CRN Cloud" is the umbrella name for the whole ecosystem — but you'll also hear "**CRN Cloud Explorer**" used specifically for the discovery/browsing tool (the first pillar above). If someone says "log into CRN Cloud," they mean the Explorer.
@@ -35,9 +35,9 @@ Data in the CRN Cloud Explorer is organized into two kinds of collections:
 
 1. **Browse & evaluate collections on the [CRN Cloud Explorer](https://cloud.parkinsonsroadmap.org/collections)**.
 2. **Request data access** — a one-time, per-person application. See [Requesting Data Access](requesting-data-access.md).
-3. **Explore metadata** in the CRN Cloud. Refer to the [Navigating the CRN Cloud Explorer Video](https://youtu.be/NfVw8UwM6PI?si=O6S-NufoHYQQJFmR).
+3. **Explore metadata** in the CRN Cloud. Refer to the [Explorer training video](../start/videos.md).
 4. **Analyze data** in Verily Workbench. See the [Verily Workbench Guide](../workbench/index.md).
-4. **Learn and contribute** — tutorials, workshops, and pipeline code live on GitHub. Explore at [Contributing on GitHub](../github/index.md) and [Tutorials & Case Studies](../tutorials/index.md).
+5. **Learn and contribute** — tutorials, workshops, and pipeline code live on GitHub. Explore at [Contributing on GitHub](../github/index.md) and [Tutorials & Case Studies](../tutorials/index.md).
 
 ## Where to go next
 

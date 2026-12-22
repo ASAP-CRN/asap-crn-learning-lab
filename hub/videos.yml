@@ -1,0 +1,34 @@
+# Training videos, in the order they appear on the Training videos page.
+#
+# Required: id (the part after youtu.be/ or watch?v=), title, about
+# featured: true  also shows the video on the home page (three fill the row)
+
+playlist: PLeEVGoRrIvY-MgtNDlS8p2mQd0gqxKpEw
+
+videos:
+  - id: HbPNLzo56Jo
+    title: Understanding the CRN Cloud Ecosystem
+    about: What CRN Cloud is for, and how its parts fit together. Start here if you're new.
+    featured: true
+
+  - id: co6Wi-_67H0
+    title: Understanding CRN Cloud Data
+    about: The types of data available, how they're harmonized, and how datasets and collections are organized.
+
+  - id: NfVw8UwM6PI
+    title: How to Navigate the CRN Cloud Explorer
+    about: Browse collections, apply for access, and read the metadata tables.
+
+  - id: GcjlJC-4yyU
+    title: How to Use CRN Cloud Data on Verily Workbench
+    about: Set up an analysis environment, then run and share your work.
+
+  - id: zmuCw3Z9dc8
+    title: Building Reusable CRN Analysis Resources
+    about: Prepare notebooks, scripts, and tools so other researchers can run them too.
+    featured: true
+
+  - id: Ex_H0y-gqAo
+    title: Building an snRNA-seq Cohort Dataset from CRN Cloud Samples
+    about: Find the samples you need, then combine them into one checked and integrated dataset.
+    featured: true

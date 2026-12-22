@@ -1,22 +1,22 @@
 # Glossary
 
-Quick reference for terms used across this site. Each entry links to the page where the concept is covered in more detail.
+Quick reference for terms used across this site. Many of them also show a short definition when you hover over a dotted underline on other pages.
 
 ## Commonly Confused Terms
 
 !!! warning "Five different kinds of versioning"
-CRN Cloud uses several versioning schemes. These numbers track different things and should not be assumed to match.
+    CRN Cloud uses several versioning schemes. These numbers track different things and should not be assumed to match.
 
 
 | Version type | What it tracks | What changes it | Example |
 |---|---|---|---|
 | **Dataset Version** | The content of one specific dataset | Metadata updates, new samples, or changes to the underlying data | `v1.1` |
 | **Collection Version** | A grouped set of related datasets, such as `pmdbs-sc-rnaseq` | Adding or updating datasets within the collection | `v3.1.0` |
-| **CRN Cloud Release** | A platform-wide snapshot of available datasets, collections, documentation, and supported resources | A dated release that bundles specific dataset and collection versions | `v5.0.0` |
+| **CRN Cloud Release** | A platform-wide snapshot of available datasets, collections, documentation, and supported resources | A dated release that bundles specific dataset and collection versions | `v6.0.0` |
 | **CDE Schema Version** | The metadata schema and field definitions, also known as the data dictionary | Adding or revising metadata fields or tables to support dataset types | `v4.4` |
-| **Pipeline Version** | The processing workflow or software version | Changes to the pipeline code, tools, parameters, or workflow structure | `v4.0.0` |
+| **Pipeline Version** | The processing workflow or software version | Changes to the pipeline code, tools, parameters, or workflow structure | `v5.0.0` |
 
-These five version numbers move independently. For example, a pipeline version and a CRN Cloud release may both use a value like `v4.0.0`, but they do not refer to the same thing. Use the full version type when documenting or discussing data. See the [CRN Cloud Rosetta Stone](rosetta-stone/index.md) for how versions map to each other in practice.
+These five version numbers move independently. For example, CRN Cloud Release `v6.0.0` uses single-cell RNA-seq pipeline `v5.0.0`, and the two numbers are unrelated. Use the full version type when documenting or discussing data. See the [CRN Cloud Rosetta Stone](rosetta-stone/index.md) for how versions map to each other in practice.
 
 ## CRN Cloud & Ecosystem
 
@@ -30,6 +30,8 @@ These five version numbers move independently. For example, a pipeline version a
 | **Harmonized Collections** | Collections that standardize data across multiple CRN teams around shared data types or points of commonality, such as the PMDBS collection.                                                                   |
 | **Member Collections**     | Collections containing data and background information from an individual CRN team.                                                                                                                            |
 | **PMDBS**                  | Postmortem-Derived Brain Sequencing, the human data type behind one of CRN Cloud’s main harmonized collections.                                                                                                |
+| **GP2** | Global Parkinson's Genetics Program, a separate program with genetic data for some of the same participants. It needs its own access approval. |
+| **Requester Pays** | A storage setting where the person reading the files pays the transfer cost. CRN Cloud raw data uses it. |
 | **GCP**                    | Google Cloud Platform, the cloud infrastructure that hosts CRN Cloud data and supports backend access control.                                                                                                 |
 
 ## Verily Workbench
@@ -70,8 +72,11 @@ These five version numbers move independently. For example, a pipeline version a
 | **Leiden clustering**     | A clustering algorithm used to group cells or nuclei based on neighborhood structure. The pipeline may run Leiden clustering at multiple resolutions.                                        |
 | **UMAP**                  | A visualization method that projects high-dimensional data into two dimensions. UMAPs are useful visual summaries, but they should not be treated as proof of biological separation.         |
 | **scib-metrics**          | A benchmarking toolkit used to evaluate integration performance, including the balance between batch correction and biological conservation.                                                 |
+| **MAD** | Median absolute deviation, a measure of spread that outliers don't distort. The pipeline uses it to set QC limits for each sample. |
+| **Pseudobulk** | Counts added up across all cells of one type in one sample. Comparing samples rather than single cells avoids treating cells from the same person as independent. |
+| **Spike-in cells** | Cells from published reference studies, added to the human data before integration to improve and test cell labels. Remove them before analysis using `is_spike_in`. |
 
-See the [scRNA-seq Pipeline Guide](pipeline/index.md) and [Outputs & File Structure](pipeline/outputs.md) for how these terms fit together.
+Most of these terms come from the single-cell RNA-seq pipeline. See [how single-cell RNA-seq data was processed](pipeline/index.md) and its [output files](pipeline/outputs.md), or [the other data types](pipeline/by-data-type.md).
 
 ## Versioning
 
@@ -118,7 +123,7 @@ A dataset’s metadata may be reformatted to match a newer schema while preservi
 
 ### Pipeline Version
 
-Tracks the version of the processing pipeline itself.
+Tracks the version of the processing pipeline itself. Each data type has [its own pipeline and version](pipeline/by-data-type.md).
 
 Pipeline versions change when the workflow code, tools, parameters, or structure changes. Pipeline versions are independent of dataset versions, collection versions, and CRN Cloud release versions.
 

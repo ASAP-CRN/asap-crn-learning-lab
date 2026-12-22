@@ -15,7 +15,7 @@ Apps are cloud-based environments in Verily Workbench that let you run code, exp
     - **App type:** select your preferred environment:
         - **JupyterLab** — recommended for Python-based analysis and tutorials. Can also support RStudio.
         - **RStudio** — for R and statistical workflows.
-    - **Machine type:** choose a standard configuration such as `n1-standard-4`, unless your workflow requires more memory, CPUs, or GPUs.
+    - **Machine type:** choose a standard configuration such as `n1-standard-4`, unless your workflow requires more memory, CPUs, or GPUs. Some tutorials do: check the app size in the [analysis finder](../analyze/index.md).
 5. Click **Create App** to launch. 
 
 The app may take a few minutes to initialize. Once it is ready, it will appear under the **Apps** tab with a running status.

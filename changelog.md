@@ -11,9 +11,55 @@ This changelog records:
 
 ---
 
-## CRN Release v5
+## CRN Release v6.0.0
 
 **Status:** Current
+**Validated on:** 2026-12-22
+**Repo tag:** `crn-v6.0`
+
+### Summary
+
+Compatibility update for the Learning Lab repository aligned to CRN Release v6.0.0.
+
+All seven tutorials and case studies were rerun and validated against CRN Release v6.0.0. This release also adds the Learning Lab site's analysis finder, data guide, and contribution form, and the release files now list every notebook.
+
+### Added
+
+* Added CRN Release v6.0.0 compatibility tracking.
+* Added the recommended `ASAP CRN Learning Lab Workspace V6` workspace reference.
+* Added `PMDBS Single-cell RNAseq Collection V4` (workspace resource `01_PMDBS/pmdbs-sc-rnaseq-v4`) as the recommended single-cell collection.
+* Added removal of reference spike-in cells (`is_spike_in`) to the single-cell notebooks. The pipeline adds Kamath et al. 2022 and Siletti et al. 2023 reference cells to the human cohort; they aren't cohort samples.
+* Added `Metadata_Assembly/`, `Rare_Celltype_Analysis/`, and `GP2_CRN_Interoperability/` to the release compatibility documentation.
+* Added the analysis finder, data guide, community gallery, and contribution form to the Learning Lab site, with site data in `hub/`.
+* Added search keywords to analysis finder cards, so a search such as "dopaminergic" finds notebooks that don't use the word on their card.
+
+### Updated
+
+* Updated notebook paths for the v6.0.0 resource layout (`01_PMDBS`, `pmdbs-sc-rnaseq-v4`).
+* Updated `Metadata_Assembly/` to merge SAMPLE, SUBJECT, CLINPATH, CONDITION, and ASSAY. It now checks that each table has one row per key and stops if one doesn't, instead of combining duplicate records.
+* Updated `SN_CellType_Annotation/` to the Allen Institute HMBA Basal Ganglia taxonomy, with a comparison to the pipeline's own labels and per-sample pseudobulk outputs.
+* Updated the `Rare_Celltype_Analysis/` GPU app to n1-standard-32 with a T4.
+* Updated the workshop and sample notebooks for v6.0.0 data.
+* Updated `README.md` with links to the Learning Lab site, a release compatibility section, the current repository layout, and how to contribute.
+
+### Changed
+
+* Marked CRN Release v6.0.0 as the current supported release.
+* Moved CRN Release v5 into archived compatibility guidance.
+* Moved the release data from `.github/workflows/release.yml` to `hub/releases.yml`. GitHub tries to run every file in `.github/workflows/` as a workflow.
+* Corrected tutorial paths in the release compatibility documentation to full repository paths.
+
+### Notes
+
+* v6.0.0 should be treated as the current supported release for new users.
+* Notebooks written for v5 need their paths updated, and single-cell analyses should remove reference spike-in cells.
+* Tutorials should only be considered supported for a release when they are listed in the release compatibility documentation.
+
+---
+
+## CRN Release v5
+
+**Status:** Archived
 **Validated on:** 2026-06-11
 **Repo tag:** `crn-v5.0`
 
@@ -47,7 +93,7 @@ This release marks v5 as the current supported CRN release and updates the recom
 
 ### Notes
 
-* v5 should be treated as the current supported release for new users.
+* v5 was the current supported release until v6.0.0 was validated on 2026-12-22. Check out repo tag `crn-v5.0` to run the v5 versions.
 * v4 is retained for historical compatibility reference.
 * Tutorials should only be considered supported for a release when they are listed in the release compatibility documentation.
 

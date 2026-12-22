@@ -1,6 +1,6 @@
 # Tutorials & Case Studies
 
-Hands-on ways to build skills with CRN Cloud data and see those skills applied to real research questions.
+Hands-on ways to build skills with CRN Cloud data and see those skills applied to real research questions. To search by topic, level, language, or app size, use the [analysis finder](../analyze/index.md).
 
 If you have not yet set up data access and a Verily Workbench workspace, start with [Requesting Data Access](../getting-started/requesting-data-access.md) and the [Verily Workbench Guide](../workbench/index.md) first.
 
@@ -45,7 +45,7 @@ tutorials/Sample_Notebooks/
 
 ### Metadata Assembly
 
-Merge a cohort's SAMPLE, SUBJECT, and CLINPATH tables into one cleaned, sample-level metadata table. Duplicate records are combined, and any disagreements are logged for review.
+Merge a cohort's SAMPLE, SUBJECT, CLINPATH, CONDITION, and ASSAY tables into one cleaned, sample-level metadata table. Each table is checked for one row per key first, so no samples are added or lost.
 
 Located in:
 
@@ -55,7 +55,7 @@ tutorials/Metadata_Assembly/
 
 | Notebook | What it teaches |
 | --- | --- |
-| [`Assembling_CRN_Metadata.ipynb`](https://github.com/ASAP-CRN/asap-crn-learning-lab/blob/main/tutorials/Metadata_Assembly/Assembling_CRN_Metadata.ipynb) | Merge and clean cohort metadata, find and combine duplicate records, and review conflicts |
+| [`Assembling_CRN_Metadata.ipynb`](https://github.com/ASAP-CRN/asap-crn-learning-lab/blob/main/tutorials/Metadata_Assembly/Assembling_CRN_Metadata.ipynb) | Merge and clean cohort metadata, check each table for duplicate keys, and confirm no samples are added or lost |
 
 > **Note:** Built for the PMDBS sc/snRNA-seq collection. Other dataset types may have different tables or column names, so the notebook may need edits. See the [README](https://github.com/ASAP-CRN/asap-crn-learning-lab/blob/main/tutorials/Metadata_Assembly/README.md) for details.
 
@@ -106,7 +106,7 @@ tutorials/GP2_CRN_Interoperability/
 
 | Notebook | What it teaches |
 | --- | --- |
-| [`GP2_CRN_Interoperability.ipynb`](https://github.com/ASAP-CRN/asap-crn-learning-lab/blob/main/tutorials/GP2_CRN_Interoperability/GP2_CRN_Interoperability.ipynb) | Clean GP2 IDs, join the GP2 master key onto CRN samples, and check match coverage and genetic data availability |
+| [`GP2_ASAPCRN_Interoperability.ipynb`](https://github.com/ASAP-CRN/asap-crn-learning-lab/blob/main/tutorials/GP2_CRN_Interoperability/GP2_ASAPCRN_Interoperability.ipynb) | Clean GP2 IDs, join the GP2 master key onto CRN samples, and check match coverage and genetic data availability |
 
 > **Note:** Run [Metadata Assembly](#metadata-assembly) for the PMDBS cohort first. This tutorial also requires approved GP2 Tier 2 access. See the [README](https://github.com/ASAP-CRN/asap-crn-learning-lab/blob/main/tutorials/GP2_CRN_Interoperability/README.md) for details.
 

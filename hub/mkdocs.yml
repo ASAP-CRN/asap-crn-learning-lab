@@ -1,0 +1,111 @@
+site_name: ASAP CRN Learning Lab
+site_description: Learn to find, analyze, and share Parkinson's disease data from the ASAP CRN Cloud
+site_url: https://asap-crn.github.io/asap-crn-learning-lab/
+repo_url: https://github.com/ASAP-CRN/asap-crn-learning-lab
+repo_name: asap-crn-learning-lab
+edit_uri: edit/main/docs/
+
+# Only build from /docs
+docs_dir: docs
+
+# The CRN Release and pipeline version that the single-cell RNA-seq guides describe.
+# Pages and the menu use them as [[single_cell_release]] and [[single_cell_pipeline]].
+# Versions for other data types are in docs/pipeline/by-data-type.md.
+extra:
+  single_cell_release: v6.0.0
+  single_cell_pipeline: v5.0.0
+
+extra_css:
+  - stylesheets/rosetta-stone.css
+  - stylesheets/hub.css
+extra_javascript:
+  - javascripts/release-filter.js
+  - javascripts/dataset-filter.js
+  - javascripts/rosetta-stone.js
+  - javascripts/hub.js
+
+theme:
+  name: material
+  logo: images/ASAP-CRN_logo.png
+  favicon: images/favicon_ASAP-CRN.png
+  # Fonts are served from docs/fonts, so visitors' browsers don't contact Google
+  font: false
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.instant
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tooltips
+    - content.action.edit
+    - toc.follow
+  palette:
+    scheme: default
+    primary: custom
+    accent: custom
+
+plugins:
+  - search
+
+# Builds the analysis finder, gallery, and glossary pop-ups. See hub/README.md.
+hooks:
+  - hooks/hub.py
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+      clickable_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+nav:
+  - Home: index.md
+  - Start:
+      - Your first notebook: start/index.md
+      - Training videos: start/videos.md
+      - What is CRN Cloud?: getting-started/index.md
+      - Request data access: getting-started/requesting-data-access.md
+      - Verily Workbench:
+          - Workspaces and billing: workbench/index.md
+          - Connect GitHub: workbench/github.md
+          - Apps: workbench/apps.md
+          - Resources: workbench/resources.md
+          - Custom apps: workbench/custom-apps.md
+  - Data guide:
+      - Choose your data: data-guide/index.md
+      - Metadata columns: data-guide/metadata-columns.md
+      - Single-cell RNA-seq files (Release [[single_cell_release]]): pipeline/outputs.md
+      - Rosetta Stone:
+          - Overview: rosetta-stone/index.md
+          - Dataset Finder: rosetta-stone/datasets.md
+          - Collection Manifest: rosetta-stone/collections.md
+          - Release View: rosetta-stone/releases.md
+  - Analyze:
+      - Choose a notebook: analyze/index.md
+      - Tutorials and case studies: tutorials/index.md
+      - How the data was processed:
+          - Single-cell RNA-seq (Release [[single_cell_release]]): pipeline/index.md
+          - Other data types: pipeline/by-data-type.md
+  - Contribute:
+      - Contribute an analysis: contribute/index.md
+      - Community gallery: contribute/gallery.md
+      - Work with GitHub: github/index.md
+  - Help:
+      - Troubleshooting: troubleshooting.md
+      - Glossary: glossary.md

@@ -22,9 +22,13 @@ Tutorials that use [GP2](https://gp2.org) data, such as [`GP2_CRN_Interoperabili
 ## Getting started
 
 > **First time here?** Head to our [Getting Started guide](https://asap-crn.github.io/asap-crn-learning-lab/) for the full onboarding experience — including how to request data access, set up Verily Workbench, and run your first notebook.
-> Also check out our [CRN Cloud Training Videos](https://youtu.be/HbPNLzo56Jo?si=blpISijaW23vNdOO) for an introduction to the CRN Cloud.
+> Also check out our [CRN Cloud Training Videos](https://www.youtube.com/playlist?list=PLeEVGoRrIvY-MgtNDlS8p2mQd0gqxKpEw) for an introduction to the CRN Cloud.
 
-For help with Workbench setup, GitHub workflows, or common errors, see the [troubleshooting page](https://asap-crn.github.io/asap-crn-learning-lab/troubleshooting/).
+On the Learning Lab site you can also:
+
+- **[Choose a notebook](https://asap-crn.github.io/asap-crn-learning-lab/analyze/)**: filter the tutorials below by topic, level, language, and app size
+- **[Understand the data](https://asap-crn.github.io/asap-crn-learning-lab/data-guide/)**: find the right processing pipeline, explore metadata columns, and identify file paths
+- **[Get help](https://asap-crn.github.io/asap-crn-learning-lab/troubleshooting/)**: fixes for Workbench setup, GitHub workflows, and common errors
 
 
 ## Tutorials
@@ -40,7 +44,7 @@ Hands-on modules for building core skills with CRN Cloud data. Tutorials with ex
 | [`R_Explore_ASAP_CRN_Data.ipynb`](tutorials/Sample_Notebooks/R_Explore_ASAP_CRN_Data.ipynb) | Introduction to working with CRN Data on Verily Workbench (R) |
 | [`01_load_spatial_data_visium_geomx.ipynb`](tutorials/Spatial_RNAseq/01_load_spatial_data_visium_geomx.ipynb) | Load Visium and GeoMx datasets into AnnData and explore spatial metadata and coordinates |
 | [`Rare_Celltype_Analysis/`](tutorials/Rare_Celltype_Analysis/) | Subset one brain region from the PMDBS sc/snRNA-seq cohort, recover full-gene counts, annotate with MapMyCells, and integrate with scVI/scANVI to resolve a rare cell population. Worked example: dopaminergic neurons in the substantia nigra. Two notebooks: CPU app, then GPU app |
-| [`Metadata_Assembly/`](tutorials/Metadata_Assembly/) | Merge a cohort's SAMPLE, SUBJECT, and CLINPATH tables into one cleaned, sample-level metadata table, combining duplicate records and logging conflicts for review. Built for the PMDBS sc/snRNA-seq collection |
+| [`Metadata_Assembly/`](tutorials/Metadata_Assembly/) | Merge a cohort's SAMPLE, SUBJECT, CLINPATH, CONDITION, and ASSAY tables into one cleaned, sample-level metadata table, checking that each table has one row per key so no samples are added or lost. Built for the PMDBS sc/snRNA-seq collection |
 | [`GP2_CRN_Interoperability/`](tutorials/GP2_CRN_Interoperability/) | Link CRN PMDBS sc/snRNA-seq samples to GP2 participants and add GP2 study, phenotype, and genetic data availability (NBA, WGS). Run `Metadata_Assembly/` first. Requires GP2 Tier 2 access |
 
 ## Case studies
@@ -56,20 +60,19 @@ Analysis examples with a specific biological objective. Each case study includes
 
 - **[ASAP Output Catalog: Datasets](https://parkinsonsroadmap.org/catalog/?_report_document_type=dataset)**: Browse datasets shared by ASAP-funded teams, with links to where each one is hosted. A good place to find related data to explore alongside CRN Cloud.
 - **[CRN Cloud Data Dictionary](https://storage.googleapis.com/asap-public-assets/wayfinding/ASAP-CRN-Cloud-Data-Dictionary.pdf)**: Metadata tables and curated outputs in CRN Cloud.
-- **[CRN Cloud Training Videos](https://youtu.be/HbPNLzo56Jo?si=blpISijaW23vNdOO)**: Video introduction to the CRN Cloud.
+- **[CRN Cloud Training Videos](https://www.youtube.com/playlist?list=PLeEVGoRrIvY-MgtNDlS8p2mQd0gqxKpEw)**: Walkthroughs, from finding data to sharing an analysis.
   
 ## Repository Structure
 
 ```plaintext
 asap-crn-learning-lab/
 │
-├── docs/                          # GitHub Pages source
-│   ├── index.md
-│   ├── getting-started.md
-│   └── images/
+├── docs/                          # Learning Lab site pages
+├── hub/                           
+├── hooks/
 ├── tutorials/                     # Learning resources and guided tutorials
 │   ├── GP2_CRN_Interoperability/
-│   │   ├── GP2_CRN_Interoperability.ipynb
+│   │   ├── GP2_ASAPCRN_Interoperability.ipynb
 │   │   └── README.md
 │   ├── Metadata_Assembly/
 │   │   ├── Assembling_CRN_Metadata.ipynb
@@ -78,7 +81,7 @@ asap-crn-learning-lab/
 │   │   ├── 01_cpu_subset_and_annotate.ipynb
 │   │   ├── 02_gpu_integrate_and_export.ipynb
 │   │   ├── environment.yml
-│   │   └── README.md
+│   │   └── readME.md
 │   ├── Sample_Notebooks/
 │   │   ├── Py3_Explore_ASAP_CRN_Data.ipynb
 │   │   └── R_Explore_ASAP_CRN_Data.ipynb
@@ -99,11 +102,9 @@ asap-crn-learning-lab/
 │       └── README.md
 ├── scripts/                       # Reusable helper modules
 ├── .github/
-│   └── workflows/
-│       └── build_docs.yml
 ├── mkdocs.yml
 ├── requirements-docs.txt
-├── RELEASE_COMPATIBILITY.md       # CRN Cloud releases each notebook was tested with
+├── RELEASE_COMPATIBILITY.md     
 ├── changelog.md
 ├── LICENSE
 └── README.md
@@ -114,8 +115,9 @@ asap-crn-learning-lab/
 
 We welcome contributions from the ASAP-CRN community and the broader research ecosystem.
 
-- **Found a typo?** Submit a pull request.
-- **Have a new dataset or tutorial idea?** [Open an issue](https://github.com/asap-crn/asap-crn-learning-lab/issues). 
+- **Built an analysis with CRN Cloud data?** [Fill in the contribution form](https://github.com/ASAP-CRN/asap-crn-learning-lab/issues/new?template=contribute-analysis.yml) and we'll add it to the [community gallery](https://asap-crn.github.io/asap-crn-learning-lab/contribute/gallery/). No Git needed. Share code only, never data. See [Contribute an analysis](https://asap-crn.github.io/asap-crn-learning-lab/contribute/) first.
+- **Found a typo, or comfortable with Git?** Submit a pull request. To change the site, see [`hub/README.md`](hub/README.md).
+- **Have a dataset or tutorial idea?** [Open an issue](https://github.com/ASAP-CRN/asap-crn-learning-lab/issues).
 
 ## License
 

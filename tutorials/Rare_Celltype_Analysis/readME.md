@@ -87,11 +87,11 @@ Notebook 01 loads full `.merged_cleaned_unfiltered.h5ad` files into memory one a
 
 | Resource     | Value         |
 | ------------ | ------------- |
-| Machine type | n1-highmem-8  |
-| CPUs         | 8             |
-| Memory       | 52 GB         |
+| Machine type | n1-standard-32|
+| CPUs         | 32             |
+| Memory       | 120 GB         |
 | GPU          | NVIDIA Tesla T4 |
-| Disk         | 200 GB        |
+| Disk         | 500 GB        |
 | Autostop     | 1 hour        |
 
 By Notebook 02 the data is reduced to one region, so the GPU app needs less memory. A T4 (16 GB) is enough for typical scVI / scANVI models; move to a V100 only if training runs out of GPU memory.
