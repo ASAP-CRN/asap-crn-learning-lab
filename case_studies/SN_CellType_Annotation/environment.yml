@@ -17,6 +17,7 @@ dependencies:
   - llvmlite>=0.40
   - python-igraph
   - leidenalg
+  - anndata>=0.12
   - pip
   - pip:
     - scib-metrics
